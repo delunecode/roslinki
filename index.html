@@ -1,0 +1,1121 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1c13">
+<meta name="description" content="Półka – przypomnienia o podlewaniu roślin doniczkowych">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>html,body{margin:0}</style>
+</head>
+<body>
+<title>Półka z roślinami</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, cartoon toy
+   IDEA a real wooden shelf on a painted wall: plants queue left to right by watering date
+   PICTURE the current plant in its pot, drawn large on the plank
+   COLOUR wall brown #2b1c13, cream arcs #f6d79a, teal wainscot #245b4f, honey wood, water blue, coral for late
+   TYPE Fraunces,Georgia,serif + Figtree,system-ui,sans-serif
+   LAYOUT one screen: header, wall with plant, plank, teal band with the plant card; swipe sideways */
+:root{color-scheme:dark;--wall:#2b1c13;--cream:#f6d79a;--paper:#fbf0d6;--ink:#24160d;--teal:#245b4f;--teal2:#1f5045;--wood:#b3743f;--walnut:#6e4123;--mustard:#e8ac2e;--coral:#e0574a;--water:#62b3e3;--soft:#7a6450;--arc:#f6d79a;--low:#245b4f;--hd:#f6d79a;--hs:#dcc28f;--woodtop:#e2a866;--woodtop2:#d6995c;--br:#6e4123}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--wall);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);position:relative}
+.arcs{position:absolute;top:-150px;right:-150px;width:380px;height:380px;pointer-events:none;z-index:0}
+header{display:flex;align-items:center;gap:10px;position:relative;z-index:3;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px))}
+header .t{flex:1}
+h1{font:600 clamp(24px,7.5vw,32px)/1.05 Fraunces,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--hd);margin:0;letter-spacing:-.01em}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--hs);font-size:14px;margin-top:3px}
+.ib{width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--mustard);box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;flex:none}
+.ib.alt{background:var(--paper)}
+.ib:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%;position:relative;z-index:1;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto auto;height:100%}
+.wall{position:relative;z-index:2}
+.pw{position:absolute;left:50%;bottom:-8px;height:min(98%,430px);aspect-ratio:220/280;transform:translateX(-50%);transition:transform .55s cubic-bezier(.5,-.35,.7,1),opacity .5s}
+.pw svg{width:100%;height:100%;overflow:visible;display:block}
+.pw.hop{transform:translate(30%,-40px) rotate(12deg);opacity:0}
+.pw.wig{animation:wig .45s ease-in-out}
+@keyframes wig{25%{transform:translateX(-50%) rotate(-4deg)}75%{transform:translateX(-50%) rotate(4deg)}}
+.sway{transform-box:view-box;transform-origin:100px 172px;animation:sway 4.5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+.late .sway{animation:none;transform:rotate(-2.5deg) scaleY(.92);filter:sepia(.65) saturate(1.15) hue-rotate(-6deg) brightness(.95)}
+.dry2 .sway{transform:rotate(-4deg) scaleY(.84) skewX(5deg);filter:sepia(.9) saturate(1.35) hue-rotate(-8deg) brightness(.88)}
+.bubble{position:absolute;top:2%;right:-14%;background:#fff6e2;border:3px solid var(--ink);border-radius:18px;font:700 20px/1 Fraunces,Georgia,serif;padding:8px 14px;transform:rotate(7deg);box-shadow:0 3px 0 var(--ink)}
+.bubble::after{content:"";position:absolute;left:14px;bottom:-12px;width:16px;height:16px;background:#fff6e2;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg) skew(10deg,10deg)}
+.late .bubble{background:var(--coral);color:#fff}.late .bubble::after{background:var(--coral)}
+.drop{position:absolute;width:16px;height:22px;background:var(--water);border:2.5px solid var(--ink);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;top:-6%;z-index:5;animation:fall .65s ease-in forwards}
+@keyframes fall{to{top:48%;opacity:0}}
+.plank{height:32px;position:relative;z-index:1;border-block:3px solid var(--ink);background:linear-gradient(var(--woodtop),var(--woodtop2)) top/100% 10px no-repeat,radial-gradient(ellipse 14px 5px at 30% 65%,rgba(70,35,10,.35) 40%,transparent 45%),repeating-linear-gradient(179deg,transparent 0 5px,rgba(70,35,10,.13) 5px 7px),var(--wood)}
+.plank::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:2.5px solid var(--ink)}
+.low{position:relative;background:linear-gradient(rgba(0,0,0,.38),transparent 16px),repeating-linear-gradient(90deg,transparent 0 88px,rgba(0,0,0,.12) 88px 91px),var(--low);padding:34px max(16px,env(safe-area-inset-right,0px)) calc(34px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.br{position:absolute;top:-2px;width:30px;height:36px}
+.br.l{left:18%}.br.r{right:18%;transform:scaleX(-1)}
+.card{max-width:440px;margin:0 auto;background:var(--paper);border:3px solid var(--ink);border-radius:22px;box-shadow:0 6px 0 var(--ink);padding:14px 16px 14px}
+.top{display:flex;align-items:flex-start;gap:10px}
+.top>div{flex:1}
+h2{font:600 26px/1.05 Fraunces,Georgia,serif;margin:0;overflow-wrap:anywhere}
+.spn{font-size:14px;color:var(--soft);font-weight:700}
+.pos{font:600 14px Fraunces,Georgia,serif;background:var(--ink);color:var(--cream);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.status{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:8px 0 12px}
+.status b{font:700 30px/1 Fraunces,Georgia,serif;color:var(--teal);white-space:nowrap}
+.today .status b{color:#c8851a}.late .status b{color:var(--coral)}
+.status span{font-size:14px;color:var(--soft);font-weight:700}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:600 17px/1.1 Fraunces,Georgia,serif;border:3px solid var(--ink);border-radius:16px;padding:10px 8px;box-shadow:0 4px 0 var(--ink);display:flex;gap:7px;justify-content:center;align-items:center;min-height:54px;background:var(--cream);text-align:center}
+.btn.water{background:var(--water)}
+.btn.main{background:var(--mustard)}
+.btn.danger{background:var(--coral);color:#fff}
+.btn.plain{background:#fffaf0}
+.more{display:flex;justify-content:space-between;margin-top:10px}
+.lnk{background:none;border:0;display:flex;align-items:center;gap:6px;font:700 15px Figtree,system-ui,sans-serif;min-height:40px;padding:0 4px;color:var(--ink)}
+.lnk svg{flex:none}
+.nav{position:absolute;top:38%;z-index:4;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center}
+.nav.p{left:max(10px,env(safe-area-inset-left,0px))}.nav.n{right:max(10px,env(safe-area-inset-right,0px))}
+.dots{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:6px;z-index:4;background:none;border:0;padding:10px 14px;min-height:32px}
+.dots i{width:9px;height:9px;border-radius:9px;background:var(--cream);opacity:.4;transition:.2s}
+.dots i.on{width:24px;opacity:1}
+.dots i.late{background:var(--coral);opacity:.9}
+.empty .card{text-align:center}
+.empty p{margin:6px 0 14px}
+.ghost{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:120px;height:80px;border:3px dashed rgba(246,215,154,.5);border-bottom:0;border-radius:14px 14px 0 0;display:grid;place-items:center;color:rgba(246,215,154,.7);font:600 40px Fraunces,Georgia,serif}
+.toast{position:fixed;left:50%;top:calc(74px + env(safe-area-inset-top,0px));transform:translate(-50%,calc(-100% - 140px));visibility:hidden;opacity:0;pointer-events:none;width:min(calc(100% - 32px),440px);background:#fff6e2;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:12px 14px;z-index:30;display:flex;gap:10px;align-items:center;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s,visibility 0s .35s;font-weight:700;font-size:15px}
+.toast.show{transform:translate(-50%,0);visibility:visible;opacity:1;pointer-events:auto;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .2s}
+.toast.warn{background:var(--cream)}
+.toast span{flex:1}
+.toast button{border:2.5px solid var(--ink);border-radius:12px;background:var(--paper);font:600 15px Fraunces,Georgia,serif;padding:8px 12px;min-height:40px}
+.scrim{position:fixed;inset:0;background:rgba(18,10,5,.6);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:92%;overflow:auto;background:var(--paper);border:3px solid var(--ink);border-bottom:0;border-radius:26px 26px 0 0;z-index:21;padding:16px max(18px,env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.3,1);overscroll-behavior:contain}
+.open .scrim{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+.sh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sh h3{flex:1;font:600 24px/1.1 Fraunces,Georgia,serif;margin:0}
+.x{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ink);background:#fffaf0;display:grid;place-items:center;flex:none}
+label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+input,textarea{font:16px Figtree,system-ui,sans-serif;width:100%;border:2.5px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fffaf0;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.hint{font-size:13px;color:var(--soft);margin-top:4px}
+.prev{height:150px;display:grid;place-items:center;background:var(--wall);border:3px solid var(--ink);border-radius:18px;margin:6px 0 4px;position:relative;overflow:hidden}
+.prev::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--wood);border-top:3px solid var(--ink)}
+.prev svg{height:150px;position:relative;z-index:1;margin-bottom:-14px}
+.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.spb{border:2.5px solid var(--ink);border-radius:14px;background:#fffaf0;padding:4px 2px 6px;font:600 12px/1.1 Fraunces,Georgia,serif;display:grid;justify-items:center;gap:2px}
+.spb svg{height:62px;width:62px}
+.spb[aria-pressed=true]{background:var(--cream);box-shadow:inset 0 0 0 2px var(--ink)}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:42px;height:42px;border-radius:50%;border:3px solid var(--ink)}
+.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.pat{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pat button{border:2.5px solid var(--ink);border-radius:20px;background:#fffaf0;font:600 14px Fraunces,Georgia,serif;padding:7px 14px;min-height:40px}
+.pat button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.tipc{margin-top:12px;background:#e3f0e8;border:2.5px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45}
+.tipr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px;padding-top:8px;border-top:2px dashed #9cc3ad}
+.tipr span{flex:1 1 180px}
+.tipr em{font-style:normal;font-weight:800;color:var(--teal)}
+.tipr button{border:2.5px solid var(--ink);border-radius:12px;background:var(--mustard);font:600 14px Fraunces,Georgia,serif;padding:8px 12px;min-height:40px;box-shadow:0 3px 0 var(--ink)}
+.srow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;margin:0;padding:10px 2px;border-bottom:2px dashed #e3cfa6;font-size:15px;font-weight:700}
+.srow input{width:24px;height:24px;accent-color:#245b4f;margin:0}
+.srow span:last-child{white-space:nowrap;color:var(--soft)}
+.srow b{color:var(--ink)}
+.fa{display:grid;gap:12px;margin-top:20px}
+.confirm{border:3px solid var(--ink);border-radius:16px;padding:12px;background:#fde3dc}
+.confirm p{margin:0 0 10px;font-weight:800}
+.mon{display:flex;align-items:center;justify-content:space-between;margin:10px 0 8px}
+.mon b{font:600 19px Fraunces,Georgia,serif;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .h{font-size:12px;font-weight:800;color:var(--soft);padding-bottom:2px}
+.cal button{aspect-ratio:1;border:0;border-radius:50%;background:none;font:700 14px Figtree,system-ui,sans-serif;display:grid;place-items:center;position:relative;padding:0}
+.cal .w{background:var(--water);border:2.5px solid var(--ink)}
+.cal .m{box-shadow:inset 0 0 0 3px #a06a3a}
+.cal .w.m{box-shadow:inset 0 0 0 3px #a06a3a}
+.cal .td{outline:2.5px solid var(--ink);outline-offset:1px}
+.cal .du::after{content:"";position:absolute;inset:3px;border:2.5px dashed var(--coral);border-radius:50%}
+.cal .fu{color:#b9a689}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:10px;font-weight:700}
+.lg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.stats div{background:#fffaf0;border:2.5px solid var(--ink);border-radius:14px;padding:8px 10px}
+.stats b{display:block;font:600 22px Fraunces,Georgia,serif}
+.stats span{font-size:13px;color:var(--soft);font-weight:700}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:2px dashed #e3cfa6;font-size:15px}
+.hist li span:last-child{color:var(--soft);font-weight:700;white-space:nowrap}
+h4{font:600 18px Fraunces,Georgia,serif;margin:16px 0 4px}
+.note{background:#fffaf0;border:2.5px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:15px}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.looks button{border:2.5px solid var(--ink);border-radius:14px;background:#fffaf0;padding:6px 6px 8px;font:600 14px/1.1 Fraunces,Georgia,serif;display:grid;gap:6px;justify-items:center}
+.looks button[aria-pressed=true]{background:var(--cream);box-shadow:inset 0 0 0 2px var(--ink)}
+.chip{width:100%;height:58px;border-radius:9px;border:2.5px solid var(--ink);position:relative;overflow:hidden;display:block}
+.chip i{position:absolute;right:-16px;top:-16px;width:42px;height:42px;border-radius:50%;border:5px solid}
+body{transition:background .3s}
+.shb{border:2px solid var(--hs);background:none;color:var(--hd);font:600 13px/1 Fraunces,Georgia,serif;border-radius:20px;padding:6px 10px;min-height:30px;position:relative}
+.shb i{position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:var(--coral);border:2px solid var(--ink)}
+.ib{position:relative}
+.ib.wat{background:var(--water)}
+.bdg{position:absolute;top:-7px;right:-7px;min-width:23px;height:23px;padding:0 4px;border-radius:12px;background:var(--coral);color:#fff;border:2.5px solid var(--ink);font:700 12px/1 Fraunces,Georgia,serif;display:grid;place-items:center}
+.pos{border:0;cursor:pointer}
+.btn{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.whn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.whn .btn{flex-direction:column;gap:3px;font-size:15px;padding:8px 4px}
+.whn small{font:700 12px Figtree,system-ui,sans-serif}
+.wrow{display:flex;gap:10px;align-items:stretch}
+.wrow input{flex:1}
+.wrow .btn{min-height:46px;flex:none}
+.ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:10px}
+.ovt{position:relative;border:2.5px solid var(--ink);border-radius:14px;background:#fffaf0;padding:4px 4px 8px;display:grid;justify-items:center;gap:1px;font:600 14px/1.1 Fraunces,Georgia,serif}
+.ovt svg{width:72px;height:72px}
+.ovt span{font:700 12px Figtree,system-ui,sans-serif;color:var(--soft)}
+.ovt.late{background:#fde3dc}.ovt.late span{color:#c0392b}
+.ovt.today{background:#fff1c9}
+.ovt .ovn{position:absolute;top:4px;left:6px;font:600 12px Fraunces,Georgia,serif;color:var(--ink)}
+.shr{display:flex;align-items:center;gap:10px;border:2.5px solid var(--ink);border-radius:14px;background:#fffaf0;padding:8px 8px 8px 10px;margin-bottom:8px}
+.shr.on{background:var(--cream)}
+.shr input{flex:1}
+.shc{width:34px;height:34px;border-radius:8px;border:2.5px solid var(--ink);flex:none}
+.nm{flex:1;text-align:left;background:none;border:0;padding:4px 0;display:grid}
+.nm b{font:600 18px/1.15 Fraunces,Georgia,serif;overflow-wrap:anywhere}
+.nm span{font-size:13px;color:var(--soft);font-weight:700}
+.nm em{font-style:normal;color:#c0392b}
+.ed{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ink);background:#fffaf0;display:grid;place-items:center;flex:none}
+.btn.sm{min-height:44px;padding:8px 12px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;border:2.5px solid var(--ink);border-radius:16px;background:#fffaf0;padding:10px 14px;margin-bottom:10px;text-align:left;font:600 18px/1.15 Fraunces,Georgia,serif;min-height:58px;box-shadow:0 3px 0 var(--ink)}
+.mrow small{display:block;font:700 13px Figtree,system-ui,sans-serif;color:var(--soft)}
+.mi{width:40px;height:40px;border-radius:12px;background:var(--cream);border:2px solid var(--ink);display:grid;place-items:center;flex:none}
+label.btn{margin:0;cursor:pointer}
+.about{display:flex;align-items:baseline;gap:10px}.about b{font:700 30px Fraunces,Georgia,serif}.about span{color:var(--soft);font-weight:700}
+.okm{color:var(--teal);font-weight:800}.errm{color:#c0392b;font-weight:800}
+#bmsg{margin-top:10px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--cream);font:600 20px Fraunces,Georgia,serif;z-index:5}
+@media(min-width:700px){.pw{height:min(98%,470px)}}
+@media(max-height:640px){.low{padding-top:26px}.status{margin:4px 0 8px}.status b{font-size:26px}h2{font-size:22px}.btn{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.sway{animation:none}.pw,.toast,.sheet{transition:none}.drop{display:none}}
+/* ---------- redesign: painted plants, wooden UI ---------- */
+:root{--burn:#3a2210;--wedge:#4a2a14;--grain:repeating-linear-gradient(177deg,transparent 0 7px,rgba(110,60,20,.12) 7px 8.5px),repeating-linear-gradient(184deg,transparent 0 21px,rgba(110,60,20,.07) 21px 23px)}
+body{font-family:Figtree,system-ui,sans-serif;font-variation-settings:"SOFT" 100}
+h1{font-weight:650;letter-spacing:-.015em}
+h2,h3,h4{letter-spacing:-.01em}
+.br.l{left:4%}.br.r{right:4%}
+.card{position:relative;color:var(--burn);border:2.5px solid var(--wedge);border-radius:12px;background:radial-gradient(ellipse 16px 6px at 82% 70%,rgba(90,45,15,.32) 40%,transparent 48%),radial-gradient(circle at 20% 9px,#3b2a1a 2.6px,#7a5536 3.2px,transparent 3.8px),radial-gradient(circle at 80% 9px,#3b2a1a 2.6px,#7a5536 3.2px,transparent 3.8px),var(--grain),linear-gradient(#ecc993,#d8a76b);box-shadow:inset 0 2px 0 rgba(255,240,210,.55),inset 0 -3px 0 rgba(90,45,15,.2),0 5px 0 var(--wedge),0 14px 20px rgba(0,0,0,.35);padding-top:18px}
+.card::before,.card::after{content:"";position:absolute;top:-38px;width:3px;height:47px;border-radius:2px;background:linear-gradient(90deg,#6b5640,#3b2a1a)}
+.card::before{left:calc(20% - 1.5px)}.card::after{left:calc(80% - 1.5px)}
+.card h2{font-weight:650;color:var(--burn)}
+.spn,.status span{color:#6e4b2a}
+.status b{font-weight:650;color:#2f5e36}
+.today .status b{color:#a35f0c}.late .status b{color:#b3301f}
+.pos{background:var(--burn);color:#f3dcae;font-weight:600}
+.lnk{color:var(--burn);font-weight:700}
+.btn{color:var(--burn);font-weight:600;border:2.5px solid var(--wedge);border-radius:12px;background:var(--grain),linear-gradient(#f4d8a7,#e0b277);box-shadow:inset 0 2px 0 rgba(255,245,220,.7),inset 0 -2px 0 rgba(90,45,15,.2),0 4px 0 var(--wedge)}
+.btn.water,.btn.plain{background:var(--grain),linear-gradient(#f7e7c8,#e9cf9f)}
+.btn.main{background:var(--grain),linear-gradient(#ebbb6a,#d39a47)}
+.btn.danger{color:#fff6ea;background:var(--grain),linear-gradient(#d1705c,#b04f3c)}
+.btn:active,.ib:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,245,220,.5),0 1px 0 var(--wedge)}
+.ib,.nav{border:2.5px solid var(--wedge);background:radial-gradient(circle at 35% 30%,#f7e0b2,#dcaa69 62%,#bf8746);box-shadow:inset 0 2px 0 rgba(255,245,220,.6),0 4px 0 var(--wedge)}
+.ib.alt,.ib.wat{background:radial-gradient(circle at 35% 30%,#f7e0b2,#dcaa69 62%,#bf8746)}
+.x,.ed{border-color:var(--wedge);background:radial-gradient(circle at 35% 30%,#fbecc9,#e8c48a)}
+.shb{font-weight:600}
+.sheet{background:#fbf3e2;border-color:var(--wedge)}
+.sh h3{font-weight:650}
+.toast{background:#fbf3e2;border-color:var(--wedge);box-shadow:0 5px 0 var(--wedge)}
+.toast button{border-color:var(--wedge);background:var(--grain),linear-gradient(#f7e7c8,#e9cf9f)}
+.mrow{border-color:var(--wedge);background:var(--grain),linear-gradient(#f9ecd2,#efd9b0);box-shadow:0 3px 0 var(--wedge)}
+.mi{border-color:var(--wedge);background:#fbf3e2}
+.pat button[aria-pressed=true]{background:var(--burn);color:#f3dcae}
+.prev{height:170px}
+.spg{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.spb{font-size:13px;overflow-wrap:anywhere}
+.spb svg{width:70px;height:70px}
+/* dark walnut plaques + menu */
+:root{--dgrain:repeating-linear-gradient(177deg,transparent 0 7px,rgba(0,0,0,.2) 7px 8.5px),repeating-linear-gradient(184deg,transparent 0 19px,rgba(255,220,170,.06) 19px 21px)}
+.card{color:#f6e4c2;border-color:#140a05;background:radial-gradient(ellipse 16px 6px at 82% 70%,rgba(0,0,0,.4) 40%,transparent 48%),radial-gradient(circle at 20% 9px,#c9a27a 2.4px,#4a2e1a 3.2px,transparent 3.8px),radial-gradient(circle at 80% 9px,#c9a27a 2.4px,#4a2e1a 3.2px,transparent 3.8px),var(--dgrain),linear-gradient(#3a2314,#28160b);box-shadow:inset 0 2px 0 rgba(255,220,170,.18),inset 0 -3px 0 rgba(0,0,0,.3),0 5px 0 #120904,0 14px 20px rgba(0,0,0,.4)}
+.card h2{color:#fbecd0}
+.spn,.status span{color:#d8b98e}
+.status b{color:#a8d88a}
+.today .status b{color:#f4bd55}.late .status b{color:#ff9478}
+.pos{background:#f3dcae;color:#3a2210}
+.card .lnk{color:#f6e4c2}
+.card .lnk svg *{stroke:#f6e4c2}
+.empty .card p{color:#e8d2ac}
+.mrow{color:#f6e4c2;border-color:#21120a;background:var(--dgrain),linear-gradient(#6e4527,#55331c);box-shadow:inset 0 2px 0 rgba(255,220,170,.2),0 3px 0 #21120a}
+.mrow small{color:#d8b98e}
+.mi{border-color:#21120a;background:#f6e4c2}
+.sheet.dk{color:#f6e4c2;border-color:#140a05;background:var(--dgrain),linear-gradient(#3a2314,#28160b)}
+.sheet.dk .sh h3{color:#fbecd0}
+.sheet.dk .mrow{box-shadow:inset 0 2px 0 rgba(255,220,170,.22),0 3px 0 #120904}
+.prev svg{height:170px;margin-bottom:-6px}
+/* live wall + guests */
+.sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+#beam{transition:opacity 2s}
+.tint{position:absolute;inset:0;background:#0a0c22;opacity:0;transition:opacity 2s}
+.glow{position:absolute;left:-25%;top:8%;width:95%;height:70%;background:radial-gradient(closest-side,rgba(255,190,100,.38),rgba(255,190,100,.12) 60%,transparent);opacity:0;transition:opacity 2s}
+.xmas .plank::after{content:"";position:absolute;left:0;right:0;top:-7px;height:18px;pointer-events:none;background:radial-gradient(circle at 12px 11px,#ff6a55 0 3.6px,#7a2018 3.7px 4.6px,transparent 5px) 0 0/88px 18px repeat-x,radial-gradient(circle at 34px 13px,#ffd54f 0 3.6px,#7a5a10 3.7px 4.6px,transparent 5px) 0 0/88px 18px repeat-x,radial-gradient(circle at 56px 11px,#6fd3ff 0 3.6px,#1d4f6a 3.7px 4.6px,transparent 5px) 0 0/88px 18px repeat-x,radial-gradient(circle at 78px 13px,#8be36f 0 3.6px,#2c5a1f 3.7px 4.6px,transparent 5px) 0 0/88px 18px repeat-x,linear-gradient(#2b3a20,#2b3a20) 0 6px/100% 1.6px no-repeat}
+[data-phase=wieczor].xmas .plank::after,[data-phase=noc].xmas .plank::after{filter:drop-shadow(0 0 4px rgba(255,220,120,.85))}
+.guests{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.guest{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;will-change:transform}
+.guest svg{width:100%;height:auto;display:block;overflow:visible}
+.walk .lg{transform-box:fill-box;transform-origin:50% 8%;animation:leg .42s ease-in-out infinite alternate}
+.walk .lg.b{animation-direction:alternate-reverse}
+@keyframes leg{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+.flap .wg{transform-box:fill-box;transform-origin:50% 90%;animation:flap .16s linear infinite alternate}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.7)}}
+.flut .bw{transform-box:view-box;transform-origin:20px 17px;animation:bfl .15s ease-in-out infinite alternate}
+@keyframes bfl{to{transform:scaleX(.3)}}
+.gb{position:absolute;top:-26px;left:0;background:#fbf3e2;border:2px solid var(--wedge);border-radius:12px;padding:1px 9px;font:600 14px Fraunces,Georgia,serif;color:var(--burn);white-space:nowrap}
+.tg{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:2px dashed #e3cfa6}
+.tg span{flex:1}
+.tg b{display:block;font:600 17px/1.2 Fraunces,Georgia,serif}
+.tg small{display:block;color:var(--soft);font-size:13px;font-weight:600}
+.sw2{width:56px;height:32px;border-radius:20px;border:2.5px solid var(--wedge);background:#d9c4a0;position:relative;flex:none;padding:0}
+.sw2 i{position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#fbf3e2;border:2px solid var(--wedge);transition:left .2s}
+.sw2[aria-checked=true]{background:#5f9a4f}
+.sw2[aria-checked=true] i{left:25px}
+@media(prefers-reduced-motion:reduce){.guests{display:none}#beam,.tint,.glow{transition:none}}
+/* leaves + shop */
+.lv{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--hs);border-radius:20px;padding:3px 10px 3px 6px;background:none;color:var(--hd);font:700 13px/1 Fraunces,Georgia,serif;min-height:30px}
+.lv svg{width:16px;height:16px}
+.lv.pop{animation:pop .55s ease-out}
+@keyframes pop{40%{transform:scale(1.28)}}
+.plusf{position:fixed;z-index:31;font:700 22px Fraunces,Georgia,serif;color:#a8d88a;text-shadow:0 2px 0 #1a0f08,0 0 6px rgba(0,0,0,.4);pointer-events:none}
+.bal{display:flex;align-items:center;gap:8px;font:600 20px Fraunces,Georgia,serif;margin:0 0 10px}
+.bal svg{width:24px;height:24px}
+.how{background:#f3e6c8;border:2px solid #e3cfa6;border-radius:12px;padding:8px 12px;font-size:14px;margin-bottom:12px}
+.how summary{font-weight:800;cursor:pointer}
+.how ul{margin:6px 0;padding-left:18px}
+.how p{margin:4px 0 0}
+.tabs{margin:0 0 12px}
+.shopg{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.it{border:2.5px solid var(--wedge);border-radius:14px;background:#fffaf0;padding:8px;display:grid;gap:6px;justify-items:center;align-content:start;text-align:center}
+.it.has{background:#eef5e6}
+.ip{height:84px;width:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#f6ead0,#e3cfa6);border-radius:10px;overflow:hidden;padding:4px}
+.ip svg{height:76px;width:auto;max-width:100%;overflow:visible}
+.ip .chip{width:100%}
+.it b{font:600 15px/1.15 Fraunces,Georgia,serif}
+.buy{width:100%;border:2.5px solid var(--wedge);border-radius:10px;background:var(--grain),linear-gradient(#ebbb6a,#d39a47);font:600 14px Fraunces,Georgia,serif;padding:7px 8px;min-height:40px;color:var(--burn);box-shadow:0 3px 0 var(--wedge)}
+.buy:disabled{background:#eadfca;color:#8a7458;box-shadow:none;font-size:13px}
+.buy.sure{background:var(--grain),linear-gradient(#b5e09a,#84bd68)}
+.own{font-weight:800;color:#2f5e36;font-size:14px;min-height:40px;display:grid;place-items:center}
+select{font:16px Figtree,system-ui,sans-serif;width:100%;border:2.5px solid var(--ink);border-radius:12px;padding:10px;background:#fffaf0;color:var(--ink)}
+.pp{display:grid;place-items:center;width:100%;height:60px;border-radius:10px;border:2.5px solid;font:650 20px Fraunces,Georgia,serif;background:var(--dgrain),linear-gradient(#3a2314,#28160b);color:#f6e4c2}
+.lampglow{opacity:0;transition:opacity 2s}
+[data-phase=wieczor] .lampglow,[data-phase=noc] .lampglow{opacity:1}
+.ip .lampglow{opacity:.8}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flk 1.4s ease-in-out infinite alternate}
+@keyframes flk{to{transform:scale(.86,1.1)}}
+/* plaque styles */
+.card.pl-brzoza,.pp.pl-brzoza{color:#3a2210;border-color:#4a2a14;background:radial-gradient(circle at 20% 9px,#3b2a1a 2.6px,#7a5536 3.2px,transparent 3.8px),radial-gradient(circle at 80% 9px,#3b2a1a 2.6px,#7a5536 3.2px,transparent 3.8px),var(--grain),linear-gradient(#f4e6ca,#e2cba2)}
+.card.pl-zielona,.pp.pl-zielona{color:#f6ecd2;border-color:#10241a;background:radial-gradient(circle at 20% 9px,#e8d6a8 2.4px,#24402f 3.2px,transparent 3.8px),radial-gradient(circle at 80% 9px,#e8d6a8 2.4px,#24402f 3.2px,transparent 3.8px),var(--dgrain),linear-gradient(#3a6c52,#26493a)}
+.card.pl-kreda,.pp.pl-kreda{color:#f4f1e8;border:5px solid #8a5a32;background:radial-gradient(circle at 20% 9px,#c9a27a 2.4px,#4a2e1a 3.2px,transparent 3.8px),radial-gradient(circle at 80% 9px,#c9a27a 2.4px,#4a2e1a 3.2px,transparent 3.8px),radial-gradient(ellipse at 30% 40%,rgba(255,255,255,.08),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(255,255,255,.05),transparent 50%),linear-gradient(#343c38,#262c29)}
+.card.pl-emalia,.pp.pl-emalia{color:#24365c;border:4px solid #2f4b7c;border-radius:18px;background:radial-gradient(circle at 20% 10px,#2f4b7c 2.6px,transparent 3.2px),radial-gradient(circle at 80% 10px,#2f4b7c 2.6px,transparent 3.2px),linear-gradient(#fdf9ef,#efe7d4)}
+.card.pl-brzoza h2{color:#3a2210}.card.pl-emalia h2{color:#24365c}.card.pl-zielona h2{color:#fbf2dc}.card.pl-kreda h2{color:#fbfaf4}
+.card.pl-brzoza .spn,.card.pl-brzoza .status span{color:#6e4b2a}
+.card.pl-emalia .spn,.card.pl-emalia .status span{color:#4a5a7a}
+.card.pl-zielona .spn,.card.pl-zielona .status span{color:#cfe0c4}
+.card.pl-kreda .spn,.card.pl-kreda .status span{color:#c9cfc8}
+.card.pl-brzoza .status b,.card.pl-emalia .status b{color:#2f5e36}
+.card.pl-brzoza.today .status b,.today .card.pl-brzoza .status b,.today .card.pl-emalia .status b{color:#a35f0c}
+.late .card.pl-brzoza .status b,.late .card.pl-emalia .status b{color:#b3301f}
+.card.pl-brzoza .lnk,.card.pl-emalia .lnk{color:inherit}
+.card.pl-brzoza .lnk svg *,.card.pl-emalia .lnk svg *{stroke:currentColor}
+.card.pl-brzoza .pos,.card.pl-emalia .pos{background:#3a2210;color:#f3dcae}
+.card.pl-emalia .pos{background:#2f4b7c;color:#fdf9ef}
+.card.pl-kreda h2,.card.pl-kreda .status b{font-family:Fraunces,Georgia,serif;letter-spacing:.01em}
+.lampglow{opacity:.55}
+.chip i{display:none}
+.pvw{width:100%;border:2px solid var(--wedge);border-radius:10px;background:#fbf3e2;font:600 14px Fraunces,Georgia,serif;padding:6px 8px;min-height:36px;color:var(--burn)}
+.pvbar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));z-index:25;max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border:2.5px solid #140a05;border-radius:14px;color:#f6e4c2;background:var(--dgrain),linear-gradient(#3a2314,#28160b);box-shadow:0 5px 0 #120904,0 10px 20px rgba(0,0,0,.4)}
+.pvt{flex:1 1 160px}.pvt b{display:block;font:600 17px/1.2 Fraunces,Georgia,serif}.pvt small{color:#d8b98e;font-weight:600}
+.pvb{display:flex;gap:8px}
+.pvs{margin:0;flex:1 1 100%;order:3}
+.pvs button{background:#fbf3e2;color:#3a2210}
+.pvs button[aria-pressed=true]{background:#f3dcae;color:#3a2210;box-shadow:inset 0 0 0 2px #3a2210}.pvb .btn{min-height:44px;padding:8px 14px;font-size:15px}
+.pvb .btn:disabled{opacity:.6}
+.pv .track,.pv header,.pv .dots,.pv .nav{pointer-events:none}
+.pv header{opacity:.25}
+.tut{position:fixed;inset:0;z-index:40}
+.tspot{position:fixed;box-shadow:0 0 0 9999px rgba(14,8,3,.74);border:3px solid #f6d79a;transition:all .35s cubic-bezier(.3,.9,.3,1);pointer-events:none}
+.tcard{position:fixed;color:#f6e4c2;border:2.5px solid #140a05;border-radius:14px;padding:14px 16px 12px;background:var(--dgrain),linear-gradient(#3a2314,#28160b);box-shadow:0 5px 0 #120904,0 14px 26px rgba(0,0,0,.5)}
+.tcard b{display:block;font:650 21px/1.15 Fraunces,Georgia,serif;color:#fbecd0;margin-bottom:4px}
+.tcard p{margin:0 0 12px;font-size:15.5px;line-height:1.45}
+.tnum{float:right;font:600 13px Fraunces,Georgia,serif;color:#d8b98e}
+.tbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.tbtn .lnk{color:#d8b98e;margin-right:auto;font-weight:700}
+.tbtn .btn{min-height:44px;padding:8px 16px;font-size:16px}
+@media(prefers-reduced-motion:reduce){.tspot{transition:none}}
+</style>
+
+<div class="app" id="app">
+  <header>
+    <div class="t"><h1 id="shn">Półka</h1><div class="sub"><button class="shb" id="shb" type="button">Zmień półkę<i id="shdot" hidden></i></button><button class="lv" id="lv" type="button" aria-label="Listki i sklepik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15Z" fill="#7cc06a" stroke="#24160d" stroke-width="2" stroke-linejoin="round"/><path d="M5 19L14 10" stroke="#24160d" stroke-width="1.8" stroke-linecap="round"/></svg><b id="lvn">0</b></button><span id="sub">&nbsp;</span></div></div>
+    <button class="ib wat" id="wall" type="button" aria-label="Podlej wszystkie dzisiejsze" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10.5 5 15a7 7 0 0 0 14 0c0-4.5-4-8-7-13Z" fill="#62b3e3" stroke="#24160d" stroke-width="2.2"/></svg><span class="bdg" id="wn"></span></button>
+    <button class="ib alt" id="menu" type="button" aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" stroke="#24160d" stroke-width="3" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+    <button class="ib" id="add" aria-label="Dodaj roślinę"><svg width="24" height="24" viewBox="0 0 24 24" stroke="#24160d" stroke-width="3.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></button>
+  </header>
+  <main style="position:relative;min-height:0">
+    <div class="track" id="track"></div>
+    <div class="guests" id="guests"></div>
+    <button class="nav p" id="prev" aria-label="Poprzednia roślina" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#24160d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 6 10l6 6"/></svg></button>
+    <button class="nav n" id="next" aria-label="Następna roślina" hidden><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#24160d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 6 6-6 6"/></svg></button>
+    <button class="dots" id="dots" type="button" aria-label="Pokaż całą półkę"></button>
+    <div class="load" id="load">Ładuję półkę…</div>
+  </main>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs id="gdefs"></defs></svg>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="pvbar" id="pvbar" role="status" hidden></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tundo">Cofnij</button></div>
+
+<script>
+{
+/* ===== painted art library ===== */
+const O='#1f3320',INK='#1d2a18';
+const r=n=>Math.round(n*10)/10;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function sh(hex,k){const n=parseInt(hex.slice(1),16),t=k>0?255:14,a=Math.abs(k);let R=n>>16,Gg=n>>8&255,B=n&255;R=Math.round(R+(t-R)*a);Gg=Math.round(Gg+(t-Gg)*a);B=Math.round(B+(t-B)*a);return '#'+((1<<24)|(R<<16)|(Gg<<8)|B).toString(16).slice(1)}
+const GD={};
+function gid(fill){const id='pg'+fill.slice(1);if(!GD[id])GD[id]=`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${sh(fill,-.32)}"/><stop offset=".55" stop-color="${fill}"/><stop offset="1" stop-color="${sh(fill,.24)}"/></linearGradient>`;return id}
+function leaf(x,y,a,L,W,fill,o={}){
+  let d,h;
+  if(o.round){d=`M0 0C${W*1.3} ${-L*.1} ${W*1.15} ${-L} 0 ${-L}C${-W*1.15} ${-L} ${-W*1.3} ${-L*.1} 0 0Z`;h=`M0 0C${-W*1.3} ${-L*.1} ${-W*1.15} ${-L} 0 ${-L}Z`}
+  else if(o.heart){d=`M0 0C${W*.4} ${L*.12} ${W*1.2} ${-L*.04} ${W*1.05} ${-L*.45}C${W*.9} ${-L*.75} ${W*.3} ${-L*.9} 0 ${-L}C${-W*.3} ${-L*.9} ${-W*.9} ${-L*.75} ${-W*1.05} ${-L*.45}C${-W*1.2} ${-L*.04} ${-W*.4} ${L*.12} 0 0Z`;h=`M0 0C${-W*.4} ${L*.12} ${-W*1.2} ${-L*.04} ${-W*1.05} ${-L*.45}C${-W*.9} ${-L*.75} ${-W*.3} ${-L*.9} 0 ${-L}Z`}
+  else{d=`M0 0C${W} ${-L*.25} ${W*.8} ${-L*.8} 0 ${-L}C${-W*.8} ${-L*.8} ${-W} ${-L*.25} 0 0Z`;h=`M0 0C${-W} ${-L*.25} ${-W*.8} ${-L*.8} 0 ${-L}Z`}
+  const big=L>=20&&W>=5;
+  let s=`<g transform="translate(${r(x)} ${r(y)}) rotate(${r(a)})"><path d="${d}" fill="url(#${gid(fill)})"/>`;
+  if(big)s+=`<path d="${h}" fill="${sh(fill,-.5)}" opacity=".22"/>`;
+  if(big&&!o.novein){s+=`<path d="M0 ${-L*.06}Q${W*.1} ${-L*.5} 0 ${-L*.86}" fill="none" stroke="${o.vein||sh(fill,.38)}" stroke-width="${r(Math.max(1.2,W*.09))}" stroke-linecap="round"/>`;
+    if(L>=34){let v='';[.3,.5,.68].forEach(t=>{v+=`M0 ${r(-L*t)}Q${r(W*.3)} ${r(-L*(t+.04))} ${r(W*.58)} ${r(-L*(t+.12))}M0 ${r(-L*t-2)}Q${r(-W*.3)} ${r(-L*(t+.04)-2)} ${r(-W*.58)} ${r(-L*(t+.12)-2)}`});s+=`<path d="${v}" fill="none" stroke="${sh(fill,.3)}" stroke-width="1" opacity=".6" stroke-linecap="round"/>`}}
+  if(big&&!o.noshine)s+=`<path d="M${r(W*.3)} ${r(-L*.22)}Q${r(W*.6)} ${r(-L*.48)} ${r(W*.26)} ${r(-L*.76)}" fill="none" stroke="${sh(fill,.52)}" stroke-width="${r(Math.min(3.4,Math.max(1.2,W*.16)))}" opacity=".75" stroke-linecap="round"/>`;
+  if(L>=32&&!o.nospots)s+=`<g fill="${sh(fill,-.55)}" opacity=".45"><circle cx="${r(-W*.35)}" cy="${r(-L*.42)}" r="${r(Math.max(.9,W*.06))}"/><circle cx="${r(W*.18)}" cy="${r(-L*.64)}" r="${r(Math.max(.8,W*.05))}"/></g>`;
+  if(o.extra)s+=o.extra;
+  if(o.edge!=='none')s+=`<path d="${d}" fill="none" stroke="${o.edge||O}" stroke-width="${o.sw??2.3}" stroke-linejoin="round"/>`;
+  return s+'</g>';
+}
+const stem=(d,c='#5e9440',w=4)=>{const n=parseInt(c.slice(1),16),brown=(n>>16)>((n>>8)&255),ol=brown?'#2b1b10':O;
+  return `<path d="${d}" stroke="${ol}" stroke-width="${w+3.4}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`+(w>=3?`<path d="${d}" stroke="${sh(c,.35)}" stroke-width="${r(w*.3)}" fill="none" stroke-linecap="round" transform="translate(-.8 0)" opacity=".8"/>`:'')};
+const pd=P=>'M'+P[0].join(' ')+(P.length==3?'Q':'C')+P.slice(1).map(q=>q.join(' ')).join(' ');
+function bz(P,t){let p=P.map(q=>q.slice());while(true){const n=[];for(let i=0;i<p.length-1;i++)n.push([p[i][0]+(p[i+1][0]-p[i][0])*t,p[i][1]+(p[i+1][1]-p[i][1])*t]);if(p.length==2)return{x:n[0][0],y:n[0][1],a:Math.atan2(p[1][0]-p[0][0],-(p[1][1]-p[0][1]))*180/Math.PI};p=n}}
+function vine(P,L,W,fill,o={}){let s=stem(pd(P),'#6f9a3a',3);[.2,.36,.52,.68,.84].forEach((t,i)=>{const b=bz(P,t),sd=i%2?1:-1;s+=leaf(b.x,b.y,b.a+sd*68,L-i,W,fill,o)});const e=bz(P,1);return s+leaf(e.x,e.y,e.a,L-6,W-2,fill,o)}
+/* monstera leaf with real cut-outs (global clip/mask defs) */
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const MOUT='M0 -4C12 10 34 14 46 2C62 -14 64 -50 56 -76C48 -102 24 -118 0 -130C-24 -118 -48 -102 -56 -76C-64 -50 -60 -12 -46 2C-34 14 -12 10 0 -4Z';
+const wedge=([x1,y1,x2,y2],r1,r2)=>{const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy,ny=ux;return `M${r(x1+nx*r1)} ${r(y1+ny*r1)}L${r(x2+nx*r2)} ${r(y2+ny*r2)}L${r(x2-nx*r2)} ${r(y2-ny*r2)}L${r(x1-nx*r1)} ${r(y1-ny*r1)}Z`};
+const MSH={f:{sl:[[25,-21,76,-13],[26,-43,78,-46],[24,-65,74,-81],[19,-88,54,-120]],ho:[[13,-33,-35],[13,-56,-40]],ve:[[0,-11,50,-3],[0,-31,60,-29],[0,-54,60,-63],[0,-76,48,-96],[0,-98,22,-122]]},
+ y:{sl:[[26,-36,78,-40],[22,-66,72,-90]],ho:[],ve:[[0,-18,56,-14],[0,-50,60,-62],[0,-84,36,-110]]}};
+const MD={};
+['f','y'].forEach(v=>{const S=MSH[v],sl=[...S.sl,...S.sl.map(([a,b,c,d],i)=>[-a-1,b-3-(i%2)*3,-c,d-5])],ho=[...S.ho,...S.ho.map(([x,y,a])=>[-x+1,y-5,-a])],ve=[...S.ve,...S.ve.map(([a,b,c,d])=>[0,b-4,-c,d-4])];
+  const sd2=sl.map(q=>wedge(q,1.6,5.5)).join(''),caps=sl.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6"/>`).join(''),he=k=>ho.map(([x,y,a])=>`<ellipse cx="${x}" cy="${y}" rx="${2.6+k}" ry="${4.6+k}" transform="rotate(${a} ${x} ${y})"/>`).join('');
+  MD[v]={sl,ve,sd:sd2,caps,he};
+  GD['mc'+v]=`<clipPath id="mc${v}"><path d="${MOUT}"/></clipPath><mask id="mk${v}" maskUnits="userSpaceOnUse" x="-90" y="-150" width="180" height="190"><rect x="-90" y="-150" width="180" height="190" fill="#fff"/><g fill="#000"><path d="${sd2}"/>${caps}${he(0)}</g></mask>`});
+GD.mgr=`<linearGradient id="mgr" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="60" y2="0"><stop offset="0" stop-color="#3d6c3c"/><stop offset=".5" stop-color="#6aa057"/><stop offset="1" stop-color="#4f8546"/></linearGradient>`;
+function mLeaf(x,y,a,s,v,m,seed){const D=MD[v];sd=seed;let hl='',sp='';
+  D.sl.forEach(([x1,y1,x2,y2],i)=>{if(x1<0&&i%2)return;const mx=(x1+x2)/2*.75,my=(y1+y2)/2+8,g=Math.sign(x1);hl+=`M${r(mx-6*g)} ${r(my)}q${8*g} -3 ${16*g} -2`});
+  for(let i=0;i<9;i++)sp+=`<ellipse cx="${r(-50+rnd()*100)}" cy="${r(-105+rnd()*100)}" rx="${r(1+rnd()*1.4)}" ry="${r(1.4+rnd()*1.6)}"/>`;
+  const vd=D.ve.map(([x0,y0,X,Y])=>`M${x0} ${y0}Q${r(X*.45)} ${r(y0-5)} ${r(X*.86)} ${r(y0+(Y-y0)*.86)}`).join('');
+  return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${m?-s:s} ${s})"><g mask="url(#mk${v})"><g clip-path="url(#mc${v})"><path d="${MOUT}" fill="url(#mgr)"/>
+   <path d="M0 10Q-26 -56 -2 -132L0 -132Z" fill="#2f5a31" opacity=".35"/><path d="${vd}" fill="none" stroke="#9fca7f" stroke-width="1.6" stroke-linecap="round"/><path d="M0 8Q2 -56 0 -114" stroke="#a6cf86" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="${hl}" stroke="#b9e09a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><g fill="#2c4d2c" opacity=".55">${sp}</g>
+   <path d="${D.sd}" fill="none" stroke="${O}" stroke-width="4.4" stroke-linejoin="round"/><g fill="none" stroke="${O}" stroke-width="4.4">${D.caps}</g><g fill="${O}">${D.he(2.1)}</g></g>
+   <path d="${MOUT}" fill="none" stroke="${O}" stroke-width="2.8" stroke-linejoin="round"/></g></g>`}
+/* ---------- species ---------- */
+const G={
+monstera(){const LY=[[102,70,-6,.8,'f',0],[64,100,-58,.74,'f',1],[138,94,54,.74,'f',0],[120,128,36,.5,'y',1],[80,132,-40,.48,'y',0]];let st='',lv='';
+  LY.forEach(([x,y,a,s,v,m],i)=>{const bx=98+(x-100)*.08;st+=stem(`M${r(bx)} 172Q${r((bx+x)/2+(x-100)*.25)} ${r((172+y)/2+16)} ${x} ${y}`,'#6ea25a',4);lv+=mLeaf(x,y,a,s,v,m,17+i*977)});
+  return{back:st+lv,front:''}},
+mala(){let s=`<rect x="95" y="26" width="10" height="148" rx="4" fill="#8a6a45" stroke="${O}" stroke-width="2.6"/>`+[44,64,84,104,124,144,160].map(y=>`<path d="M97 ${y}l6 -4" stroke="#5e4630" stroke-width="2"/>`).join('');
+  [[150,1],[132,-1],[114,1],[96,-1],[78,1],[60,-1],[42,1]].forEach(([y,sd],i)=>{const ex=`<path d="${[.3,.5,.7].map((k,j)=>{const w=[.6,.68,.55][j]*23;return`M${r(-w)} ${r(-(46-i)*1.2*k)}L-3 ${r(-(46-i)*1.2*(k+.05))}M${r(w)} ${r(-(46-i)*1.2*k)}L3 ${r(-(46-i)*1.2*(k+.05))}`}).join('')}" stroke="${O}" stroke-width="2.2" stroke-linecap="round"/>`;
+    s+=stem(`M100 ${y+10}Q${100+sd*8} ${y+4} ${100+sd*14} ${y}`,'#5e9440',3)+leaf(100+sd*14,y,sd*(60-i*3),(46-i)*1.2,23,'#4f9d4a',{extra:ex})});
+  return{back:s,front:''}},
+fikus(){let s=stem('M100 174C95 130 106 90 100 36','#7a5232',7);
+  for(let i=0;i<7;i++){const sd=i%2?1:-1;s+=leaf(100+sd*2,152-i*18,sd*(64-i*5),72-i*4,22-i*1.2,i%2?'#2d5c3b':'#326643',{vein:'#b04a40'})}
+  s+=leaf(100,38,0,24,5,'#c0524a',{novein:1});return{back:s,front:''}},
+epipremnum(){const f='#6aa83f',ex=`<path d="M3 -8Q9 -15 5 -21" stroke="#e9e79a" stroke-opacity=".85" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;let s='';
+  [[72,150,-70,32,16],[128,150,70,32,16],[84,126,-36,40,20],[118,122,34,42,21],[100,100,-4,46,22]].forEach(([x,y,a,L,W])=>{s+=stem(`M100 172Q${(100+x)/2} ${y+18} ${x} ${y}`,'#6f9a3a',3)+leaf(x,y,a,L,W,f,{heart:1,extra:ex})});
+  const fr=[[[78,170],[36,166],[32,250]],[[122,170],[166,170],[160,244]],[[94,172],[66,204],[78,256]]].map(P=>vine(P,26,12,f,{heart:1,extra:ex})).join('');
+  return{back:s,front:fr}},
+skrzydlokwiat(){let s='';const A=[-64,-46,-28,-12,6,22,40,58];
+  s+=stem('M97 172C95 120 90 84 86 54','#4d7a3a',3)+stem('M105 172C110 130 118 104 122 72','#4d7a3a',3);
+  A.forEach((a,i)=>{const rd=a*Math.PI/180,bx=100+a*.15,px=bx+Math.sin(rd)*24,py=172-Math.cos(rd)*24;s+=stem(`M${r(bx)} 172L${r(px)} ${r(py)}`,'#4d7a3a',3)+leaf(px,py,a*1.05,84-Math.abs(a)*.3,16,i%2?'#2b5a39':'#356a40')});
+  const fl=(x,y,a)=>leaf(x,y,a,42,15,'#fbf7ea',{vein:'rgba(0,0,0,.15)'})+`<rect x="-3.5" y="-26" width="7" height="22" rx="3.5" fill="#efd56e" stroke="${O}" stroke-width="2" transform="translate(${x} ${y}) rotate(${a})"/>`;
+  s+=fl(86,56,-8)+fl(122,74,10);return{back:s,front:''}},
+zamiokulkas(){let s='';[[58,48],[142,52],[84,26],[118,30],[100,68]].forEach(([x,y],i)=>{const P=[[94+i*3,174],[94+i*3+(x-100)*.15,120],[x,y]];s+=stem(pd(P),'#55803c',5);
+  for(let t=.3;t<.96;t+=.13){const b=bz(P,t);s+=leaf(b.x,b.y,b.a-50,24,9,'#2f6e3b')+leaf(b.x,b.y,b.a+50,24,9,'#2f6e3b')}const e=bz(P,1);s+=leaf(e.x,e.y,e.a,24,9,'#2f6e3b')});
+  return{back:s,front:''}},
+paproc(){let s='';const ks=[...Array(11).keys()].map(k=>-84+k*16.8).sort((a,b)=>Math.abs(a)-Math.abs(b));
+  ks.forEach((ang,i)=>{const rd=ang*Math.PI/180,sn=Math.sin(rd),cs=Math.cos(rd),c=i%2?'#5aa344':'#4a913a';
+    const P=[[100+ang*.12,170],[100+sn*60,172-cs*100-10],[100+sn*105,172-cs*112+Math.pow(Math.abs(sn),1.5)*70]];s+=stem(pd(P),'#6b8f34',2);
+    for(let j=0;j<13;j++){const t=.1+j*.072,b=bz(P,t),z=1-t*.55;s+=leaf(b.x,b.y,b.a-72,15*z,4.6*z,c,{novein:1,noshine:1,sw:1.8})+leaf(b.x,b.y,b.a+72,15*z,4.6*z,c,{novein:1,noshine:1,sw:1.8})}
+    const e=bz(P,1);s+=leaf(e.x,e.y,e.a,9,3.5,c,{novein:1,noshine:1,sw:1.8})});
+  return{back:s,front:''}},
+dracena(){let s='';const T=[[[96,174],[88,120],[74,66]],[[104,174],[112,110],[128,46]],[[100,174],[102,130],[100,98]]];
+  T.forEach(P=>{s+=stem(pd(P),'#8a6845',6)});
+  T.forEach(P=>{const e=P[2];for(let a=-105;a<=105;a+=15){const L=50-Math.abs(a)*.1;s+=leaf(e[0],e[1],a,L,4.6,'#ad3b48',{novein:1,noshine:1,sw:2})+leaf(e[0],e[1],a,L-3,2.6,'#3f7d3b',{edge:'none',sw:0,novein:1,noshine:1})}});
+  return{back:s,front:''}},
+compacta(){let s='';
+  const tier=(cx,cy,spread,n,L,W,ph)=>{let o='';for(let i=0;i<n;i++){const t=i/(n-1),a=-spread+t*spread*2+(ph?spread/(n-1):0)*.5,len=L*(1-Math.abs(a)/180*.35);
+    o+=leaf(cx,cy,a,len,W,(i+ph)%2?'#2f5e36':'#3b7040',{vein:'#79a463'})}return o};
+  const clump=(cx,cy,h)=>{const T=[];const k=Math.round(h/30);for(let j=k;j>=0;j--){const f=j/k;T.push(tier(cx+(j%2?2:-2),cy-j*30,100-f*55,9-Math.round(f*4),62-f*22,11-f*2,j%2))}return T.join('')};
+  s+=clump(76,170,64)+clump(126,170,72)+clump(100,168,110);
+  return{back:s,front:''}},
+hoja(){const P=[[66,172],[14,6],[186,6],[134,172]],sp='<circle cx="-3" cy="-8" r="1.5" fill="#e6f0dc"/><circle cx="3" cy="-14" r="1.3" fill="#e6f0dc"/><circle cx="-1" cy="-19" r="1.1" fill="#e6f0dc"/>';
+  let s=stem(pd(P),'#c9a36a',4);
+  for(let t=.07,i=0;t<.95;t+=.085,i++){const b=bz(P,t),sd=i%2?1:-1;s+=leaf(b.x,b.y,b.a+sd*80,32,13,'#3b6b44',{extra:sp,nospots:1})}
+  const c=bz(P,.5);let fl='';for(let i=0;i<9;i++){const an=i*40*Math.PI/180,fx=c.x+Math.cos(an)*15,fy=c.y-20+Math.sin(an)*12;fl+=`<path transform="translate(${r(fx)} ${r(fy)}) scale(1.45)" d="M0 -6L1.8 -2 6 -1.6 2.8 1.4 3.6 5.6 0 3.4 -3.6 5.6 -2.8 1.4 -6 -1.6 -1.8 -2Z" fill="#f4a9bc" stroke="${O}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="${r(fx)}" cy="${r(fy)}" r="2" fill="#b8325a"/>`}
+  s+=stem(`M${r(c.x)} ${r(c.y)}L${r(c.x)} ${r(c.y-16)}`,'#7a9a4a',2)+fl;
+  return{back:s,front:vine([[128,170],[164,178],[154,250]],28,12,'#3b6b44',{extra:sp,nospots:1})}},
+areka(){let s='';const F=[[[96,172],[60,60],[10,108]],[[106,172],[146,70],[194,116]],[[98,172],[80,30],[36,32]],[[104,172],[122,32],[166,38]],[[100,172],[96,18],[82,-4]],[[102,172],[110,18],[128,-2]]];
+  F.forEach(P=>{s+=stem(pd(P),'#b5a548',3);for(let t=.3;t<=1;t+=.05){const b=bz(P,t),z=1-(t-.3)*.6;s+=leaf(b.x,b.y,b.a-38,30*z,3.4,'#5c9a45',{novein:1,noshine:1,sw:1.6})+leaf(b.x,b.y,b.a+38,30*z,3.4,'#4f8c3c',{novein:1,noshine:1,sw:1.6})}});
+  return{back:s,front:''}},
+szeflera(){let s='';[[100,46],[60,92],[140,86],[98,120]].forEach(([x,y],i)=>{s+=stem(`M${96+i*3} 172Q${(x+100)/2} 132 ${x} ${y}`,'#6b8f3c',3);
+  [-100,-66,-33,0,33,66,100].forEach((a,j)=>{s+=leaf(x,y,a,30,10.5,j%2?'#3e8a3c':'#4a9744')});s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#6b8f3c" stroke="${O}" stroke-width="2"/>`});
+  return{back:s,front:''}},
+pieprzowka(){let s='';const L=[[92,116,-12],[112,110,14],[78,130,-40],[124,128,40],[66,152,-72],[136,150,70],[100,142,0],[58,160,-92],[142,160,90]];
+  L.forEach(([x,y])=>{s+=stem(`M100 172Q${(100+x)/2} ${y+22} ${x} ${y}`,'#6c9a45',3)});L.forEach(([x,y,a],i)=>{s+=leaf(x,y,a,40,19,i%2?'#3c7a3c':'#448542',{round:1})});
+  return{back:s,front:''}}
+};
+const winter=()=>{const m=new Date().getMonth()+1;return m>=10||m<=3};
+const SP=[
+ ['monstera','Monstera',7,12,3,'Podlewaj, gdy wierzchnie 3–5 cm ziemi przeschnie. Nie znosi stojącej wody w osłonce.'],
+ ['mala','Mała monstera',7,12,2,'Podlewaj, gdy wierzchnia warstwa ziemi jest sucha. Bryła korzeniowa nie powinna ani całkiem wysychać, ani stawać w wodzie.'],
+ ['fikus','Fikus',8,14,3,'Latem co 7–10 dni. Bardzo źle znosi nadmiar wody, lepiej podlać dzień później niż za wcześnie.'],
+ ['epipremnum','Epipremnum',7,12,2,'Podlewaj, gdy ziemia przeschnie. Gdy liście miękną i opadają, sam da znać, że chce pić.'],
+ ['skrzydlokwiat','Skrzydłokwiat',5,12,2,'Latem 1–2 razy w tygodniu, zimą co około 2 tygodnie. Opadnięte liście to znak, że czas na wodę.'],
+ ['zamiokulkas','Zamiokulkas',14,28,7,'Najbardziej odporny na suszę: zimą wytrzyma nawet miesiąc. Przelanie to najczęstsza przyczyna kłopotów.'],
+ ['paproc','Paproć',4,7,1,'Lubi stale lekko wilgotną ziemię. Podlewaj, gdy wierzch zaczyna przesychać, ale nie zalewaj.'],
+ ['dracena','Dracena obrzeżona',7,12,3,'Podlewaj, gdy wierzch ziemi przeschnie. Wrażliwa na twardą wodę, najlepiej odstana lub przefiltrowana.'],
+ ['compacta','Dracena compacta',7,12,3,'Podlewaj, gdy wierzch ziemi przeschnie. Nie zostawiaj wody w środku rozet, bo liście zaczną gnić.'],
+ ['hoja','Hoja',8,18,4,'Latem co 7–10 dni, zimą co 2–4 tygodnie. Ziemia musi przeschnąć, bo zimowa wilgoć grozi gnicięciem korzeni.'],
+ ['areka','Palma areka',7,12,2,'Podlewaj, gdy wierzchnie 3–5 cm ziemi jest suche. Żółknące liście mogą znaczyć, że wody jest za mało.'],
+ ['szeflera','Szeflera',9,16,3,'Latem co 7–12 dni, zimą co 15–18 dni. Znosi drobne zaniedbania, żółte końcówki liści to zwykle przelanie.'],
+ ['pieprzowka','Pieprzówka',10,18,4,'Grube liście magazynują wodę, więc potrzebuje jej mniej niż inne. Lepiej przesuszyć niż przelać.']
+].map(([k,n,s,w,m,tip])=>({k,n,s,w,moist:m,tip,get every(){return winter()?w:s}}));
+const spOf=k=>SP.find(s=>s.k==k)||SP[0];
+const memo={};const draw=k=>memo[k]||(memo[k]=(G[k]||G.monstera)());
+const POTS=[['terakota','#cf6a3e','#f3d1a8'],['krem','#f2e0b6','#c9703e'],['musztarda','#e8ac2e','#fff1c9'],['turkus','#2e9384','#f6d79a'],['malina','#c94f6d','#ffd9df'],['granat','#2f4b7c','#f6d79a'],['mieta','#9fd5c1','#2e6f62'],['grafit','#3a3431','#e3a72c'],
+ ['oliwka','#7d8a3c','#f3e6b0'],['roz','#e7b3b0','#8a3b4a'],['lawenda','#a99ad0','#3d2f66'],['butelka','#2f5e48','#f6d79a'],['cegla','#a8452c','#f3d1a8']];
+const POTN={terakota:'Terakota',krem:'Kremowa',musztarda:'Musztarda',turkus:'Turkus',malina:'Malina',granat:'Granat',mieta:'Mięta',grafit:'Grafit',oliwka:'Oliwkowa',roz:'Pudrowy róż',lawenda:'Lawendowa',butelka:'Butelkowa zieleń',cegla:'Ceglasta'};
+const PATS=[['gladka','Gładka'],['paski','Paski'],['groszki','Groszki'],['zygzak','Zygzak'],['kratka','Kratka'],['fale','Fale'],['kwiatki','Kwiatki'],['pasy','Pasy']];
+const PSH={klasyczna:{n:'Klasyczna',b:'M57 184H143L134 231Q133 237 127 237H73Q67 237 66 231Z',r:'M50 166H150Q153 166 153 169V181Q153 184 150 184H50Q47 184 47 181V169Q47 166 50 166Z',soil:166},
+ misa:{n:'Niska misa',b:'M46 190H154Q152 222 132 233Q126 237 118 237H82Q74 237 68 233Q48 222 46 190Z',r:'M42 182H158Q161 182 161 185V191Q161 194 158 194H42Q39 194 39 191V185Q39 182 42 182Z',soil:180},
+ kosz:{n:'Wiklinowy kosz',b:'M54 182H146L140 228Q139 237 130 237H70Q61 237 60 228Z',r:'M48 168H152Q156 168 156 172V180Q156 184 152 184H48Q44 184 44 180V172Q44 168 48 168Z',soil:168,weave:1}};
+Object.keys(PSH).forEach(k=>{GD['potc-'+k]=`<clipPath id="potc-${k}"><path d="${PSH[k].b}"/></clipPath>`});
+GD.lampg=`<radialGradient id="lampg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>`;
+function patSVG(pk,mk){let pat='';
+  if(pk=='paski')pat=`<path d="M40 199H160M40 205H160M40 219H160" stroke="${mk}" stroke-width="3" stroke-linecap="round"/>`;
+  if(pk=='groszki'){for(let y=196,j=0;y<236;y+=12,j++)for(let x=56+(j%2)*8;x<150;x+=16)pat+=`<circle cx="${x}" cy="${y}" r="2.6" fill="${mk}"/>`}
+  if(pk=='zygzak'){let z='M50 202',z2='M54 218';for(let i=0;i<13;i++)z+=`l8 ${i%2?7:-7}`;for(let i=0;i<12;i++)z2+=`l8 ${i%2?6:-6}`;pat=`<path d="${z} ${z2}" stroke="${mk}" stroke-width="3.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`}
+  if(pk=='kratka'){let d='';for(let y=196;y<238;y+=11)d+=`M40 ${y}H160`;for(let x=58;x<150;x+=12)d+=`M${x} 184V240`;pat=`<path d="${d}" stroke="${mk}" stroke-width="1.6" opacity=".85"/>`}
+  if(pk=='fale'){let d='';[198,212,226].forEach(y=>{d+=`M40 ${y}`;for(let i=0;i<10;i++)d+=`q6 ${i%2?5:-5} 12 0`});pat=`<path d="${d}" stroke="${mk}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`}
+  if(pk=='kwiatki'){[[72,200],[100,214],[128,200],[86,228],[116,229]].forEach(([x,y])=>{for(let i=0;i<5;i++){const a=i*72*Math.PI/180;pat+=`<circle cx="${r(x+Math.cos(a)*4.2)}" cy="${r(y+Math.sin(a)*4.2)}" r="2.6" fill="${mk}"/>`}pat+=`<circle cx="${x}" cy="${y}" r="1.8" fill="#f2b54a"/>`})}
+  if(pk=='pasy'){for(let x=60;x<150;x+=14)pat+=`<rect x="${x}" y="180" width="6" height="60" fill="${mk}" opacity=".9"/>`}
+  return pat}
+function potSVG(ck,pk,shp){const S=PSH[shp]||PSH.klasyczna,sk=PSH[shp]?shp:'klasyczna',P=POTS.find(p=>p[0]==ck)||POTS[0],c=P[1],n=parseInt(c.slice(1),16),lum=(n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11,dark=lum<110,mk=dark?P[2]:INK,under=dark?sh(c,.35):'#f4e6c4';
+  let inner=patSVG(pk,mk);
+  if(S.weave){const w=sh(c,-.38);let d='';for(let y=190,j=0;y<238;y+=8,j++){d+=`M40 ${y}H160`;for(let x=56+(j%2)*5;x<148;x+=10)d+=`M${x} ${y+1.5}v5`}inner+=`<path d="${d}" stroke="${w}" stroke-width="1.6" stroke-linecap="round"/>`}
+  else inner+=`<path d="M96 232Q118 231 136 220M104 227Q122 226 138 214M112 222Q126 220 140 208M128 192L124 228M134 192L130 226" stroke="${mk}" stroke-width="1.1" stroke-opacity=".6" fill="none" stroke-linecap="round"/>`;
+  const rimDeco=S.weave?`<path d="${(()=>{let d='';for(let x=50;x<154;x+=6)d+=`M${x} ${S.soil+3}l4 12`;return d})()}" stroke="${sh(c,-.38)}" stroke-width="1.5"/>`:`<path d="M128 ${S.soil+4}L146 ${S.soil+4}M132 ${S.soil+9}L148 ${S.soil+9}" stroke="${mk}" stroke-width="1.1" stroke-opacity=".6"/>`;
+  return{base:`<ellipse cx="102" cy="238" rx="54" ry="5.5" fill="rgba(0,0,0,.3)"/><ellipse cx="100" cy="${S.soil}" rx="${shp=='misa'?54:46}" ry="6" fill="#4a2f1e"/>`,
+   rim:`<path d="${S.b}" fill="${under}"/><g transform="translate(6 1)"><path d="${S.b}" fill="${c}"/></g><g clip-path="url(#potc-${sk})">${inner}</g>
+   <path d="${S.b}" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+   <path d="${S.r}" fill="${under}"/><g transform="translate(5 0)"><path d="${S.r}" fill="${c}"/></g>${rimDeco}<path d="${S.r}" fill="none" stroke="${INK}" stroke-width="3.4"/>`}}
+/* decorations: bottom-centre at (0,0) */
+const DI='#2b1b10';
+const DECO={
+ lampka:()=>`<circle class="lampglow" cx="0" cy="-56" r="40" fill="url(#lampg)"/><path d="M-13 0h26l-3-6h-20z" fill="${sh('#5a4636',.1)}" stroke="${DI}" stroke-width="2" stroke-linejoin="round"/><rect x="-2.5" y="-48" width="5" height="43" rx="2" fill="#b08a5a" stroke="${DI}" stroke-width="2"/><path d="M-21 -46L21 -46L13 -76L-13 -76Z" fill="url(#${gid('#e8c27a')})" stroke="${DI}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-12 -70L-16 -50" stroke="#fff4d6" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>`,
+ dziadek:()=>`<rect x="-10" y="-8" width="9" height="8" rx="2" fill="#1d1d1d" stroke="${DI}" stroke-width="1.6"/><rect x="1" y="-8" width="9" height="8" rx="2" fill="#1d1d1d" stroke="${DI}" stroke-width="1.6"/><rect x="-8" y="-24" width="6" height="17" fill="#f3ece0" stroke="${DI}" stroke-width="1.6"/><rect x="2" y="-24" width="6" height="17" fill="#f3ece0" stroke="${DI}" stroke-width="1.6"/>
+  <path d="M-12 -22L12 -22L10 -50L-10 -50Z" fill="url(#${gid('#c8362f')})" stroke="${DI}" stroke-width="2" stroke-linejoin="round"/><rect x="-12" y="-34" width="24" height="4" fill="#1d1d1d"/><rect x="-3" y="-35" width="6" height="6" fill="#e8b23a" stroke="${DI}" stroke-width="1"/><circle cx="0" cy="-42" r="1.4" fill="#e8b23a"/><circle cx="0" cy="-26" r="1.4" fill="#e8b23a"/>
+  <rect x="-17" y="-50" width="6" height="22" rx="3" fill="#c8362f" stroke="${DI}" stroke-width="1.8"/><rect x="11" y="-50" width="6" height="22" rx="3" fill="#c8362f" stroke="${DI}" stroke-width="1.8"/>
+  <rect x="-8" y="-64" width="16" height="15" rx="4" fill="#f1c9a3" stroke="${DI}" stroke-width="1.8"/><path d="M-9 -56q9 15 18 0v3q-9 13 -18 0z" fill="#fff" stroke="${DI}" stroke-width="1.4"/><circle cx="-3.5" cy="-59" r="1.2" fill="${DI}"/><circle cx="3.5" cy="-59" r="1.2" fill="${DI}"/>
+  <rect x="-9" y="-84" width="18" height="21" rx="2" fill="#1d1d1d" stroke="${DI}" stroke-width="1.8"/><rect x="-9" y="-69" width="18" height="3" fill="#e8b23a"/><path d="M0 -84q4 -8 2 -10" stroke="#c8362f" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ kula:()=>`<path d="M-17 0h34l-4-11h-26z" fill="url(#${gid('#8a5a32')})" stroke="${DI}" stroke-width="2" stroke-linejoin="round"/><circle cx="0" cy="-29" r="19" fill="url(#${gid('#bfe3f0')})" stroke="${DI}" stroke-width="2"/><ellipse cx="0" cy="-15" rx="14" ry="4" fill="#fff"/><path d="M0 -42l7 14h-14z" fill="#2f6b3f" stroke="${DI}" stroke-width="1.2" stroke-linejoin="round"/><g fill="#fff"><circle cx="-9" cy="-36" r="1.3"/><circle cx="8" cy="-40" r="1.1"/><circle cx="11" cy="-27" r="1.3"/><circle cx="-12" cy="-24" r="1"/><circle cx="3" cy="-33" r="1"/></g><path d="M-12 -38q4 -8 12 -9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>`,
+ kotek:()=>`<path d="M12 -4C25 -4 25 -19 17 -21" fill="none" stroke="${DI}" stroke-width="6" stroke-linecap="round"/><path d="M12 -4C25 -4 25 -19 17 -21" fill="none" stroke="#2e2a29" stroke-width="3" stroke-linecap="round"/><path d="M-12 0C-16 -14 -12 -26 -6 -30L6 -30C12 -26 16 -14 12 0Z" fill="url(#${gid('#2e2a29')})" stroke="${DI}" stroke-width="2"/><path d="M-9 -41l1 -11 7 6z M9 -41l-1 -11 -7 6z" fill="#2e2a29" stroke="${DI}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="0" cy="-37" r="10" fill="url(#${gid('#2e2a29')})" stroke="${DI}" stroke-width="2"/><ellipse cx="-4" cy="-38" rx="2" ry="2.6" fill="#9be36a"/><ellipse cx="4" cy="-38" rx="2" ry="2.6" fill="#9be36a"/><path d="M-4 -38v-1.6M4 -38v-1.6" stroke="${DI}" stroke-width="1.2"/><path d="M-1.2 -33.5h2.4l-1.2 1.4z" fill="#e89a9a"/>`,
+ kotek2:()=>`<path d="M20 -3C31 -2 31 -11 24 -13" fill="none" stroke="${DI}" stroke-width="6.5" stroke-linecap="round"/><path d="M20 -3C31 -2 31 -11 24 -13" fill="none" stroke="#e39a4f" stroke-width="3.4" stroke-linecap="round"/><path d="M-20 0C-24 -10 -18 -17 -6 -18C8 -19 22 -15 23 -6C24 -1 20 0 16 0Z" fill="url(#${gid('#e39a4f')})" stroke="${DI}" stroke-width="2"/><path d="M0 -17q3 5 0 9M8 -17q3 5 0 9M15 -15q3 4 0 8" stroke="#b8662a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-6 -2h14" stroke="#f7d3a0" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><rect x="-27" y="-4.5" width="9" height="4.5" rx="2.2" fill="#e8a258" stroke="${DI}" stroke-width="1.4"/><rect x="-19" y="-4.5" width="9" height="4.5" rx="2.2" fill="#e8a258" stroke="${DI}" stroke-width="1.4"/><path d="M-25.5 -23.5l.5 -9.5 6.5 5.5z M-11 -23.5l-.5 -9.5 -6.5 5.5z" fill="#e8a258" stroke="${DI}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-18" cy="-18.5" r="8.5" fill="url(#${gid('#e39a4f')})" stroke="${DI}" stroke-width="2"/><path d="M-23.5 -19.5q2 1.8 4 0M-16.5 -19.5q2 1.8 4 0" stroke="${DI}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M-19.3 -15.5h2.6l-1.3 1.4z" fill="#e89a9a"/><path d="M-29 -16h6M-13 -16h6" stroke="${DI}" stroke-width=".8" stroke-linecap="round"/>`,
+ swieczka:()=>`<circle class="lampglow" cx="0" cy="-40" r="24" fill="url(#lampg)"/><ellipse cx="0" cy="-1" rx="15" ry="3.5" fill="#c9b08a" stroke="${DI}" stroke-width="1.8"/><rect x="-8" y="-32" width="16" height="31" rx="3" fill="url(#${gid('#f3e6c8')})" stroke="${DI}" stroke-width="2"/><path d="M-5 -32v6q1 3 2 0v-6" fill="#fbf3e2" stroke="${DI}" stroke-width="1"/><path d="M0 -32v-4" stroke="${DI}" stroke-width="1.6"/><path class="flame" d="M0 -46C4.5 -40 4.5 -35 0 -34.5C-4.5 -35 -4.5 -40 0 -46Z" fill="#ffb43a" stroke="#c76a10" stroke-width="1.1"/><path d="M0 -41q1.6 3 0 5" stroke="#fff3c2" stroke-width="1.6" fill="none"/>`,
+ kubek:()=>`<path d="M11 -20q10 0 10 8t-10 8" fill="none" stroke="${DI}" stroke-width="6"/><path d="M11 -20q10 0 10 8t-10 8" fill="none" stroke="#cf6a3e" stroke-width="3"/><rect x="-11" y="-26" width="22" height="26" rx="4" fill="url(#${gid('#cf6a3e')})" stroke="${DI}" stroke-width="2"/><path d="M0 -10c-4 -3 -5 -7 -2 -8 1 0 2 1 2 2 0-1 1-2 2-2 3 1 2 5-2 8z" fill="#fbf3e2"/><path d="M-4 -30q-3 -4 0 -8t0 -8M4 -30q-3 -4 0 -8t0 -8" stroke="#fbf3e2" stroke-width="1.8" fill="none" opacity=".6" stroke-linecap="round"/>`,
+ ksiazki:()=>`<rect x="-20" y="-9" width="40" height="9" rx="1.5" fill="url(#${gid('#2f4b7c')})" stroke="${DI}" stroke-width="1.8"/><rect x="-17" y="-18" width="35" height="9" rx="1.5" fill="url(#${gid('#c94f6d')})" stroke="${DI}" stroke-width="1.8" transform="rotate(-3 0 -13)"/><rect x="-15" y="-27" width="30" height="9" rx="1.5" fill="url(#${gid('#e8ac2e')})" stroke="${DI}" stroke-width="1.8" transform="rotate(2 0 -22)"/><path d="M14 -9v9M-14 -18v8M10 -27v9" stroke="#fbf3e2" stroke-width="1.4" opacity=".8"/>`,
+ konewka:()=>`<path d="M-8 -26C-8 -38 8 -38 8 -26" fill="none" stroke="${DI}" stroke-width="5"/><path d="M-8 -26C-8 -38 8 -38 8 -26" fill="none" stroke="#7aa0b2" stroke-width="2.5"/><path d="M12 -9L27 -29l3.5 2.5L15 -3Z" fill="#8fb3c4" stroke="${DI}" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="29.5" cy="-29.5" rx="3" ry="4.5" transform="rotate(35 29.5 -29.5)" fill="#7aa0b2" stroke="${DI}" stroke-width="1.6"/><path d="M-14 0L14 0L12 -26L-12 -26Z" fill="url(#${gid('#8fb3c4')})" stroke="${DI}" stroke-width="2" stroke-linejoin="round"/><path d="M-12 -20H12" stroke="#5f8496" stroke-width="1.6"/><path d="M-8 -16v12" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>`,
+ kaktus:()=>`<path d="M-6 -22v-16q0 -7 6 -7t6 7v16" fill="url(#${gid('#5f9a4f')})" stroke="${DI}" stroke-width="1.8"/><path d="M6 -30h3q4 0 4 -4v-6" fill="none" stroke="${DI}" stroke-width="6" stroke-linecap="round"/><path d="M6 -30h3q4 0 4 -4v-6" fill="none" stroke="#5f9a4f" stroke-width="3" stroke-linecap="round"/><path d="M-2 -42v18M2 -42v18" stroke="#3f7a38" stroke-width="1"/><circle cx="0" cy="-46" r="2.6" fill="#f28fb0" stroke="${DI}" stroke-width="1"/><path d="M-11 -22h22l-3 22h-16z" fill="url(#${gid('#cf6a3e')})" stroke="${DI}" stroke-width="1.8" stroke-linejoin="round"/>`
+};
+const decoM={};const deco=k=>DECO[k]?(decoM[k]||(decoM[k]=DECO[k]())):'';
+function decoSVG(d){if(!d)return '';return (d.l?`<g transform="translate(12 237) scale(1.3)">${deco(d.l)}</g>`:'')+(d.r?`<g transform="translate(190 237) scale(1.3)">${deco(d.r)}</g>`:'')}
+let gdN=0;function syncDefs(){const k=Object.keys(GD).length;if(k==gdN)return;const el=document.getElementById('gdefs');if(!el)return;gdN=k;el.innerHTML=Object.values(GD).join('')}
+function plantSVG(p,mini,dry){const d=draw(p.species),pt=potSVG(p.pot,p.pattern,p.shape);
+  let fall='';if(dry){fall=leaf(166,233,-100,17,6,'#c39a4a',{noshine:1})+(dry>1?leaf(30,234,92,15,5.5,'#a8743a',{noshine:1})+leaf(178,234,-78,12,4.5,'#9a6a35',{noshine:1}):'')}
+  const out=`<svg viewBox="${mini?'-24 -44 248 336':'-10 -44 220 280'}" aria-hidden="true">${pt.base}<g class="${mini?'':'sway'}">${d.back}</g>${pt.rim}<g class="${dry?'sway':''}">${d.front}</g>${fall}${decoSVG(p.deco)}</svg>`;syncDefs();return out}
+
+/* ---------- dates ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const isoL=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>isoL(new Date());
+const dn=s=>{const[y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const fromDn=n=>new Date(n*864e5).toISOString().slice(0,10);
+const add=(s,k)=>fromDn(dn(s)+k);
+const fmt=s=>new Date(s+'T12:00').toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'short'});
+const fmtL=s=>new Date(s+'T12:00').toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
+const dni=n=>Math.abs(n)==1?'dzień':'dni';
+const pl=(n,a,b,c)=>n==1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
+const left=p=>dn(p.due)-dn(today());
+const ago=s=>{const k=dn(today())-dn(s);return k==0?'dziś':k==1?'wczoraj':`${k} dni temu`};
+
+/* ---------- state + storage ---------- */
+let plants=[],settings={time:'09:00'},col=null,idx=0,undo=null,ready=false;
+const LK='polka-v1';
+function localSave(){try{localStorage.setItem(LK,JSON.stringify({plants,settings}))}catch(e){}if(typeof pushDue=='function')pushDue()}
+function localLoad(){try{const j=JSON.parse(localStorage.getItem(LK)||'{}');plants=Array.isArray(j.plants)?j.plants:[];if(j.settings)settings=j.settings}catch(e){plants=[]}}
+function persist(p){localSave();if(col)col.doc('p_'+p.id).set(JSON.parse(JSON.stringify(p))).catch(()=>toast('Nie udało się zapisać. Spróbuj ponownie.'))}
+function unpersist(id){localSave();if(col)col.doc('p_'+id).delete().catch(()=>{})}
+function persistSettings(){localSave();if(col)col.doc('settings').set(settings).catch(()=>{})}
+function norm(){if(!Array.isArray(settings.shelves)||!settings.shelves.length)settings.shelves=[{id:'s1',name:'Moja półka',wall:settings.wall||'kawa',wood:settings.wood||'dab'}];
+  if(!settings.shelves.some(s=>s.id==settings.cur))settings.cur=settings.shelves[0].id}
+const curShelf=()=>{norm();return settings.shelves.find(s=>s.id==settings.cur)};
+const shOf=p=>{norm();return settings.shelves.some(s=>s.id==p.shelf)?p.shelf:settings.shelves[0].id};
+const onShelf=p=>shOf(p)==settings.cur;
+const sortP=a=>a.slice().sort((x,y)=>dn(x.due)-dn(y.due)||x.name.localeCompare(y.name,'pl'));
+const sorted=()=>{norm();return sortP(plants.filter(onShelf))};
+const sortedAll=()=>sortP(plants);
+const shName=id=>(settings.shelves.find(s=>s.id==id)||{}).name||'';
+function pushLog(p,d,t){p.log=(p.log||[]).filter(e=>!(e.d==d&&e.t==t));p.log.push({d,t});p.log.sort((a,b)=>a.d<b.d?-1:1);if(p.log.length>500)p.log=p.log.slice(-500)}
+
+/* ---------- render ---------- */
+const $=id=>document.getElementById(id);
+const track=$('track');
+const IC={
+ drop:'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10.5 5 15a7 7 0 0 0 14 0c0-4.5-4-8-7-13Z" fill="#62b3e3" stroke="#24160d" stroke-width="2.2"/></svg>',
+ soil:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24160d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><path d="M12 19v-7"/><path d="M12 12c0-3-2-5-6-5 0 3 2 5 6 5Z" fill="#7cc06a"/><path d="M12 13c0-3 2-6 6-6 0 4-3 6-6 6Z" fill="#7cc06a"/><circle cx="6" cy="16" r="1" fill="#24160d"/><circle cx="17" cy="16.5" r="1" fill="#24160d"/></svg>',
+ cal:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#24160d" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ pen:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#24160d" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19Z"/><path d="M13 7l4 4"/></svg>',
+ x:'<svg width="18" height="18" viewBox="0 0 18 18" stroke="#24160d" stroke-width="3" stroke-linecap="round"><path d="M4 4l10 10M14 4 4 14"/></svg>'
+};
+const bracket='<svg class="br %" viewBox="0 0 30 36"><path d="M2 2H28V9Q13 11 9 34H2Z" style="fill:var(--br)" stroke="#24160d" stroke-width="3" stroke-linejoin="round"/></svg>';
+const brs=bracket.replace('%','l')+bracket.replace('%','r');
+
+function statusOf(p){const d=left(p);
+  if(d<0)return{cls:'late',big:`${-d} ${dni(d)} po terminie`,sub:`termin minął ${fmt(p.due)}`};
+  if(d==0)return{cls:'today',big:'Dziś!',sub:'podlej albo sprawdź ziemię'};
+  if(d==1)return{cls:'',big:'Jutro',sub:fmt(p.due)};
+  return{cls:'',big:`Za ${d} dni`,sub:fmt(p.due)};
+}
+function render(){
+  const sh=curShelf(),S=sorted(),n=S.length,late=S.filter(p=>left(p)<=0).length;
+  $('shn').textContent=sh.name;
+  $('sub').textContent=n?`${n} ${pl(n,'roślina','rośliny','roślin')} · ${late?late+' do podlania':'wszystkie napojone'}`:'pusta półka';
+  $('wall').hidden=late<2;$('wn').textContent=late;
+  $('shdot').hidden=!plants.some(p=>!onShelf(p)&&left(p)<=0);updLv();
+  if(!n){track.innerHTML=`<section class="slide empty"><div class="wall"><div class="ghost">+</div></div><div class="plank"></div><div class="low">${brs}<div class="card"><h2>Pusta półka</h2><p>${plants.length?"Na tej półce nic jeszcze nie stoi. Dodaj roślinę albo przenieś ją z innej półki (Edytuj → Półka).":"Dodaj pierwszą roślinę. Ta, która najbardziej chce pić, zawsze stoi z lewej."}</p><div class="acts"><button class="btn main" data-a="new">Dodaj roślinę</button>${plants.length?'<button class="btn plain" data-a="shelves">Inne półki</button>':'<button class="btn plain" data-a="demo">Wstaw przykłady</button>'}</div></div></div></section>`;
+    $('dots').innerHTML='';navs();return}
+  track.innerHTML=S.map((p,i)=>{const st=statusOf(p);
+    return `<section class="slide ${st.cls}${left(p)<=-3?' dry2':''}" data-id="${esc(p.id)}"><div class="wall"><div class="pw">${plantSVG(p,0,left(p)<0?(left(p)<=-3?2:1):0)}</div></div><div class="plank"></div><div class="low">${brs}<div class="card${p.plaque?' pl-'+esc(p.plaque):''}">
+    <div class="top"><div><h2>${esc(p.name)}</h2><div class="spn">${esc(spOf(p.species).n)} · co ${p.every} ${dni(p.every)}</div></div><button class="pos" type="button" data-a="ov" aria-label="Pokaż całą półkę">${i+1} / ${n}</button></div>
+    <div class="status"><b>${st.big}</b><span>${st.sub}</span></div>
+    <div class="acts"><button class="btn water" data-a="water">${IC.drop}Podlana</button><button class="btn" data-a="moist">${IC.soil}Gleba wilgotna</button></div>
+    <div class="more"><button class="lnk" data-a="cal">${IC.cal}Historia</button><button class="lnk" data-a="edit">${IC.pen}Edytuj</button></div></div></div></section>`}).join('');
+  $('dots').innerHTML=S.map((p,i)=>`<i class="${left(p)<0?'late':''}"></i>`).join('');
+  idx=Math.min(idx,n-1);track.scrollLeft=idx*track.clientWidth;navs();
+}
+function navs(){const n=track.children.length;idx=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
+  $('prev').hidden=idx<=0;$('next').hidden=idx>=n-1;[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i==idx))}
+function goTo(id,smooth){const i=sorted().findIndex(p=>p.id==id);if(i<0)return;idx=i;track.scrollTo({left:i*track.clientWidth,behavior:smooth?'smooth':'auto'});navs()}
+track.addEventListener('scroll',navs,{passive:true});
+addEventListener('resize',()=>{track.scrollLeft=idx*track.clientWidth});
+$('prev').onclick=()=>track.scrollBy({left:-track.clientWidth,behavior:'smooth'});
+$('next').onclick=()=>track.scrollBy({left:track.clientWidth,behavior:'smooth'});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready){render();checkSeason()}});
+
+/* ---------- actions ---------- */
+const byId=id=>plants.find(p=>p.id==id);
+track.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,sl=b.closest('.slide'),id=sl&&sl.dataset.id;
+  if(a=='new')return openForm(null);if(a=='demo')return demo();if(a=='ov')return openOverview();if(a=='shelves')return openShelves();
+  const p=byId(id);if(!p)return;if(lpFired){lpFired=false;if(a=='water')return}
+  if(a=='water'||a=='moist')act(p,a,sl);if(a=='edit')openForm(p);if(a=='cal')openCal(p)});
+let lpT=null,lpFired=false,lpX=0,lpY=0;
+track.addEventListener('pointerdown',e=>{lpFired=false;clearTimeout(lpT);const b=e.target.closest('[data-a=water]');if(!b)return;lpX=e.clientX;lpY=e.clientY;
+  lpT=setTimeout(()=>{lpFired=true;buzz(25);const sl=b.closest('.slide'),p=sl&&byId(sl.dataset.id);if(p)openWhen(p,sl)},550)});
+['pointerup','pointercancel'].forEach(t=>track.addEventListener(t,()=>clearTimeout(lpT)));
+track.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-lpX)+Math.abs(e.clientY-lpY)>12)clearTimeout(lpT)});
+track.addEventListener('contextmenu',e=>{if(e.target.closest('[data-a=water]'))e.preventDefault()});
+function openWhen(p,sl){const t=today();
+  openSheet(`${head('Kiedy podlana?')}<p style="margin-top:0">Kiedy ${esc(p.name)} dostała wodę?</p>
+  <div class="whn">${[[t,'Dziś'],[add(t,-1),'Wczoraj'],[add(t,-2),'Przedwczoraj']].map(([d,l])=>`<button type="button" class="btn ${d==t?'water':'plain'}" data-wd2="${d}">${l}<small>${fmt(d)}</small></button>`).join('')}</div>
+  <label for="f-wd">Inny dzień</label><div class="wrow"><input id="f-wd" type="date" max="${t}" value="${add(t,-3)}"><button type="button" class="btn plain" id="wdok">Zapisz</button></div>`);
+  const go=d=>{if(!d||dn(d)>dn(t))return;closeSheet();setTimeout(()=>{const s2=[...track.children].find(x=>x.dataset.id==p.id)||sl;run(p,'water',s2,d)},250)};
+  sheet.querySelector('.whn').onclick=e=>{const b=e.target.closest('[data-wd2]');if(b)go(b.dataset.wd2)};$('wdok').onclick=()=>go($('f-wd').value)}
+let busy=false;
+function act(p,a,sl){if(busy)return;const d=left(p);
+  if(a=='water'&&d>0){openSheet(`${head('Już podlać?')}<p style="font-size:17px">Do podlania ${esc(p.name)} ${pl(d,'został','zostały','zostało')} <b>${d} ${dni(d)}</b> (${fmt(p.due)}). Na pewno chcesz podlać teraz?</p><div class="acts" style="margin-top:16px"><button class="btn water" type="button" id="cy">${IC.drop}Tak, podlewam</button><button class="btn plain" type="button" id="cn">Nie</button></div>`);
+    $('cn').onclick=closeSheet;$('cy').onclick=()=>{closeSheet();setTimeout(()=>run(p,a,sl),250)};return}
+  run(p,a,sl)}
+function nextState(p,a,t){const q=JSON.parse(JSON.stringify(p));if(a=='water'){pushLog(q,t,'w');if(!q.lastWatered||dn(t)>=dn(q.lastWatered)){q.lastWatered=t;q.due=add(t,q.every)}}else{const base=dn(q.due)>dn(t)?q.due:t;q.due=add(base,q.moist);pushLog(q,t,'m')}return q}
+function run(p0,a,sl,date){if(busy)return;busy=true;const t=date||today(),p=byId(p0.id)||p0,pw=sl.querySelector('.pw'),prev=JSON.parse(JSON.stringify(p));
+  const nq=nextState(p,a,t),oldPos=sorted().findIndex(q=>q.id==p.id),newPos=sortP(plants.filter(onShelf).map(q=>q.id==p.id?nq:q)).findIndex(q=>q.id==p.id),moves=newPos!=oldPos;
+  fxAct(a);const pts=award(nq,a=='water'?'w':'m',dn(p.due)-dn(t));
+  if(a=='water'){for(let i=0;i<3;i++){const d=document.createElement('div');d.className='drop';d.style.left=(38+i*12)+'%';d.style.animationDelay=(i*.12)+'s';sl.querySelector('.wall').appendChild(d)}}
+  else pw.classList.add('wig');
+  if(moves)setTimeout(()=>pw.classList.add('hop'),a=='water'?520:420);
+  setTimeout(()=>{
+    const i=plants.findIndex(q=>q.id==nq.id);if(i>=0)plants[i]=nq;else plants.push(nq);
+    try{persist(nq)}catch(e){toast('Nie udało się zapisać. Spróbuj ponownie.')}
+    busy=false;undo=prev;undoPts=pts;addLeaves(pts);const lt=pts?` +${pts} ${plL(pts)}`:'';render();goTo(moves?sorted()[oldPos]?.id||nq.id:nq.id);
+    const pos=sorted().findIndex(q=>q.id==nq.id)+1,n=sorted().length;
+    if(a=='water')toast(`${nq.name} podlana${date&&date!=today()?' ('+fmt(date)+')':''}. Następnym razem ${fmt(nq.due)}${n>1?`, teraz stoi na ${pos}. miejscu`:''}.${lt}`,true);
+    else toast(`Termin przesunięty o ${nq.moist} ${dni(nq.moist)}, na ${fmt(nq.due)}. Sprawdź, czy w osłonce nie zalega woda!${lt}`,true,true);
+  },a=='water'?1000:900);
+}
+let tt;
+function toast(msg,canUndo,warn){const el=$('toast');$('tmsg').textContent=msg;$('tundo').hidden=!canUndo;el.classList.toggle('warn',!!warn);el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),warn?8000:6000)}
+$('tundo').onclick=()=>{if(!undo)return;snd('undo');if(undoPts){addLeaves(-undoPts);undoPts=0}const arr=[].concat(undo);arr.forEach(u=>{const i=plants.findIndex(p=>p.id==u.id);if(i>=0)plants[i]=u;else plants.push(u);persist(u)});undo=null;render();goTo(arr[0].id);$('toast').classList.remove('show')};
+$('toast').addEventListener('click',e=>{if(e.target.id=='tmsg')$('toast').classList.remove('show')});
+
+/* ---------- sheet ---------- */
+const sheet=$('sheet');
+function openSheet(html){$('toast').classList.remove('show');sheet.onclick=null;sheet.classList.remove('dk');sheet.innerHTML=html;document.body.classList.add('open');sheet.scrollTop=0}
+function closeSheet(){document.body.classList.remove('open')}
+$('scrim').onclick=closeSheet;
+sheet.addEventListener('click',e=>{if(e.target.closest('.x:not([data-m])'))closeSheet()});
+addEventListener('keydown',e=>{if(e.key=='Escape')closeSheet()});
+const head=t=>`<div class="sh"><h3>${t}</h3><button class="x" type="button" aria-label="Zamknij">${IC.x}</button></div>`;
+
+/* form */
+let F=null,orig=null,touched=false;
+function openForm(p){orig=p;touched=!!p;const s=SP[0],t=today();
+  F=p?JSON.parse(JSON.stringify(p)):{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'',species:s.k,pot:'terakota',pattern:'gladka',every:s.every,moist:s.moist,lastWatered:t,repotted:'',notes:'',log:[]};
+  F.shelf=p?shOf(p):curShelf().id;F.shape=F.shape||'klasyczna';F.deco=F.deco||{l:'',r:''};F.plaque=F.plaque||'';
+  openSheet(`${head(p?'Edytuj roślinę':'Nowa roślina')}<form id="pf" autocomplete="off">
+  <div class="prev" id="pv"></div>
+  <label for="f-name">Imię</label><input id="f-name" maxlength="30" required value="${esc(F.name)}">
+  <label>Gatunek</label><div class="spg" id="spg">${SP.map(s=>`<button type="button" class="spb" data-sp="${s.k}" aria-pressed="${s.k==F.species}">${plantSVG({species:s.k,pot:F.pot,pattern:'gladka'},1)}${s.n}</button>`).join('')}</div>
+  <div class="tipc" id="tip"></div>
+  <label>Doniczka</label><div class="sw" id="sw">${POTS.filter(c=>own('pot:'+c[0])).map(c=>`<button type="button" data-pot="${c[0]}" style="background:${c[1]}" aria-label="${POTN[c[0]]}" aria-pressed="${c[0]==F.pot}"></button>`).join('')}</div>
+  <div class="pat" id="pat">${PATS.filter(([k])=>own('pat:'+k)).map(([k,n])=>`<button type="button" data-pat="${k}" aria-pressed="${k==F.pattern}">${n}</button>`).join('')}</div>
+  <label>Kształt doniczki</label><div class="pat" id="shs">${Object.keys(PSH).filter(k=>own('shape:'+k)).map(k=>`<button type="button" data-shs="${k}" aria-pressed="${k==(F.shape||'klasyczna')}">${PSH[k].n}</button>`).join('')}</div>
+  <label>Ozdoby obok doniczki</label>${(()=>{const od=Object.keys(DECO).filter(k=>own('deco:'+k));if(!od.length)return '<p class="hint" style="margin:0">Ozdoby kupisz w sklepiku za listki (Menu → Sklepik).</p>';const opt=v=>'<option value="">Brak</option>'+od.map(k=>`<option value="${k}"${v==k?' selected':''}>${CATI['deco:'+k].name}</option>`).join('');return `<div class="row2"><div><select id="f-dl" aria-label="Ozdoba po lewej">${opt(F.deco.l)}</select><div class="hint">po lewej</div></div><div><select id="f-dr" aria-label="Ozdoba po prawej">${opt(F.deco.r)}</select><div class="hint">po prawej</div></div></div>`})()}
+  <label>Plakietka</label><div class="pat" id="plq">${PLQ.filter(([k])=>!k||own('plq:'+k)).map(([k,n])=>`<button type="button" data-plq="${k}" aria-pressed="${k==(F.plaque||'')}">${n}</button>`).join('')}</div>
+  ${settings.shelves.length>1?`<label>Półka</label><div class="pat" id="shp">${settings.shelves.map(s=>`<button type="button" data-shf="${esc(s.id)}" aria-pressed="${s.id==F.shelf}">${esc(s.name)}</button>`).join('')}</div>`:''}
+  <div class="row2"><div><label for="f-every">Podlewać co (dni)</label><input id="f-every" type="number" inputmode="numeric" min="1" max="90" value="${F.every}"></div>
+  <div><label for="f-moist">Wilgotna: +dni</label><input id="f-moist" type="number" inputmode="numeric" min="1" max="30" value="${F.moist}"></div></div>
+  <div class="hint">„Gleba wilgotna” przesuwa termin o tyle dni. Większa doniczka dłużej trzyma wodę.</div>
+  <div class="row2"><div><label for="f-last">Ostatnie podlanie</label><input id="f-last" type="date" max="${t}" value="${F.lastWatered}"></div>
+  <div><label for="f-rep">Przesadzona</label><input id="f-rep" type="date" max="${t}" value="${F.repotted||''}"></div></div>
+  <label for="f-notes">Notatka</label><textarea id="f-notes" maxlength="300" placeholder="np. lubi zraszanie, stoi przy oknie">${esc(F.notes)}</textarea>
+  <div class="fa"><button class="btn main" type="submit">${p?'Zapisz zmiany':'Postaw na półce'}</button>${p?`<div id="del"><button class="btn danger" type="button" data-del="ask" style="width:100%">Usuń roślinę</button></div>`:''}</div></form>`);
+  pv();showTip();
+  const f=$('pf');
+  $('tip').onclick=e=>{if(!e.target.closest('#tuse'))return;const s=spOf(F.species);$('f-every').value=s.every;$('f-moist').value=s.moist;touched=false;showTip()};
+  $('spg').onclick=e=>{const b=e.target.closest('[data-sp]');if(!b)return;F.species=b.dataset.sp;[...$('spg').children].forEach(x=>x.setAttribute('aria-pressed',x==b));
+    if(!touched){const s=spOf(F.species);F.every=s.every;F.moist=s.moist;$('f-every').value=s.every;$('f-moist').value=s.moist}pv();showTip()};
+  $('sw').onclick=e=>{const b=e.target.closest('[data-pot]');if(!b)return;F.pot=b.dataset.pot;[...$('sw').children].forEach(x=>x.setAttribute('aria-pressed',x==b));pv()};
+  $('pat').onclick=e=>{const b=e.target.closest('[data-pat]');if(!b)return;F.pattern=b.dataset.pat;[...$('pat').children].forEach(x=>x.setAttribute('aria-pressed',x==b));pv()};
+  $('f-every').oninput=$('f-moist').oninput=()=>{touched=true;showTip()};
+  f.onsubmit=e=>{e.preventDefault();save()};
+  [['shs','shape','data-shs'],['plq','plaque','data-plq']].forEach(([id,key,at])=>{const el=$(id);if(el)el.onclick=e=>{const b=e.target.closest(`[${at}]`);if(!b)return;F[key]=b.getAttribute(at);[...el.children].forEach(x=>x.setAttribute('aria-pressed',x==b));pv()}});
+  if($('f-dl'))$('f-dl').onchange=$('f-dr').onchange=()=>{F.deco={l:$('f-dl').value,r:$('f-dr').value};pv()};
+  if($('shp'))$('shp').onclick=e=>{const b=e.target.closest('[data-shf]');if(!b)return;F.shelf=b.dataset.shf;[...$('shp').children].forEach(x=>x.setAttribute('aria-pressed',x==b))};
+  if(p)$('del').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;const k=b.dataset.del;
+    if(k=='ask')$('del').innerHTML=`<div class="confirm"><p>Na pewno usunąć ${esc(p.name)} razem z historią?</p><div class="acts"><button class="btn danger" type="button" data-del="yes">Tak, usuń</button><button class="btn plain" type="button" data-del="no">Zostaw</button></div></div>`;
+    if(k=='no')$('del').innerHTML=`<button class="btn danger" type="button" data-del="ask" style="width:100%">Usuń roślinę</button>`;
+    if(k=='yes'){undo=JSON.parse(JSON.stringify(p));undoPts=0;plants=plants.filter(q=>q.id!=p.id);unpersist(p.id);closeSheet();render();toast(`Usunięto: ${p.name}.`,true)}};
+}
+function pv(){$('pv').innerHTML=plantSVG(F,1)}
+function showTip(){const s=spOf(F.species),wt=winter(),same=+$('f-every').value==s.every&&+$('f-moist').value==s.moist;
+  $('tip').innerHTML=`<b>${s.n}:</b> wiosną i latem co ok. ${s.s} dni, jesienią i zimą co ok. ${s.w} dni. ${s.tip}<div class="tipr"><span>Teraz (${wt?'sezon grzewczy':'wiosna/lato'}) proponuję: co <b>${s.every}</b> dni, a przy wilgotnej glebie <b>+${s.moist}</b>.</span>${same?'<em>✓ ustawione</em>':'<button type="button" id="tuse">Ustaw te wartości</button>'}</div>`}
+function save(){const t=today(),name=$('f-name').value.trim();if(!name){$('f-name').focus();return}
+  const every=Math.max(1,Math.min(90,parseInt($('f-every').value)||spOf(F.species).every)),moist=Math.max(1,Math.min(30,parseInt($('f-moist').value)||1));
+  let last=$('f-last').value||t;if(dn(last)>dn(t))last=t;
+  Object.assign(F,{name,every,moist,repotted:$('f-rep').value||'',notes:$('f-notes').value.trim()});
+  if(!orig||orig.lastWatered!=last||orig.every!=every){F.due=add(last,every)}
+  if(!orig||orig.lastWatered!=last)pushLog(F,last,'w');
+  F.lastWatered=last;
+  const i=plants.findIndex(p=>p.id==F.id);if(i>=0)plants[i]=F;else plants.push(F);
+  persist(F);closeSheet();render();goTo(F.id);const np=orig?0:newPlantAward();toast((F.shelf!=settings.cur?`${F.name} stoi teraz na półce „${shName(F.shelf)}”.`:orig?'Zapisano zmiany.':`${F.name} stoi już na półce.`)+(np?` +${np} ${plL(np)}`:''))}
+$('add').onclick=()=>openForm(null);
+
+/* calendar */
+let calP=null,calM=null;
+function openCal(p){calP=p;const t=today();calM=t.slice(0,7);openSheet(`${head(esc(p.name))}<div id="calb"></div>`);drawCal()}
+function drawCal(){const p=byId(calP.id)||calP,t=today(),[y,m]=calM.split('-').map(Number);
+  const first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7;
+  const L={};(p.log||[]).forEach(e=>{(L[e.d]=L[e.d]||{})[e.t]=1});
+  let g=['pn','wt','śr','cz','pt','so','nd'].map(h=>`<div class="h">${h}</div>`).join('')+'<div></div>'.repeat(off);
+  for(let d=1;d<=days;d++){const s=`${y}-${pad(m)}-${pad(d)}`,e=L[s]||{};const c=[e.w?'w':'',e.m?'m':'',s==t?'td':'',s==p.due?'du':'',dn(s)>dn(t)?'fu':''].join(' ');
+    g+=`<button type="button" class="${c}" data-d="${s}" ${dn(s)>dn(t)?'disabled':''} aria-label="${fmtL(s)}${e.w?', podlana':''}">${d}</button>`}
+  const W=(p.log||[]).filter(e=>e.t=='w').map(e=>e.d);
+  let avg='–';if(W.length>1){const df=[];for(let i=1;i<W.length;i++)df.push(dn(W[i])-dn(W[i-1]));avg=(df.reduce((a,b)=>a+b,0)/df.length).toFixed(1).replace('.0','').replace('.',',')}
+  const rep=p.repotted?(()=>{const mo=Math.floor((dn(t)-dn(p.repotted))/30.4);return mo<1?'w tym miesiącu':mo<12?`${mo} mies. temu`:`${Math.floor(mo/12)} ${pl(Math.floor(mo/12),'rok','lata','lat')} temu`})():'brak daty';
+  const last10=(p.log||[]).slice().reverse().slice(0,10);
+  const monName=first.toLocaleDateString('pl-PL',{month:'long',year:'numeric'});
+  $('calb').innerHTML=`<div class="mon"><button class="x" type="button" data-m="-1" aria-label="Poprzedni miesiąc"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#24160d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 6 10l6 6"/></svg></button><b>${monName}</b><button class="x" type="button" data-m="1" aria-label="Następny miesiąc"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#24160d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 6 6-6 6"/></svg></button></div>
+  <div class="cal" id="calg">${g}</div>
+  <div class="lg"><span><i style="background:var(--water);border:2px solid #24160d"></i>podlana</span><span><i style="box-shadow:inset 0 0 0 3px #a06a3a"></i>gleba wilgotna</span><span><i style="border:2px dashed var(--coral)"></i>termin</span></div>
+  <div class="hint">Zapomniałeś odhaczyć? Dotknij dnia, żeby dodać albo usunąć podlanie.</div>
+  <div class="stats"><div><b>co ${avg} ${avg=='1'?'dzień':'dni'}</b><span>średnio między podlaniami (plan: ${p.every})</span></div><div><b>${rep}</b><span>przesadzona${p.repotted?' '+fmt(p.repotted):''}</span></div></div>
+  <p class="hint" style="margin-top:0">Seria podlań w terminie: <b>${p.streak||0}</b>. Co 5. z rzędu daje dodatkowo 10 listków.</p>
+  ${p.notes?`<div class="note">${esc(p.notes)}</div>`:''}
+  <h4>Ostatnie wpisy</h4>${last10.length?`<ul class="hist">${last10.map(e=>`<li><span>${e.t=='w'?'Podlana':'Gleba wilgotna'}</span><span>${fmt(e.d)} · ${ago(e.d)}</span></li>`).join('')}</ul>`:'<p class="hint">Jeszcze nic tu nie ma.</p>'}`;
+  $('calb').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const k=+b.dataset.m,d=new Date(y,m-1+k,1);calM=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;drawCal()});
+  $('calg').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||b.disabled)return;const s=b.dataset.d,q=byId(p.id);if(!q)return;
+    const has=(q.log||[]).some(x=>x.d==s&&x.t=='w');
+    if(has)q.log=q.log.filter(x=>!(x.d==s&&x.t=='w'));else pushLog(q,s,'w');
+    const ws=q.log.filter(x=>x.t=='w').map(x=>x.d).sort(),lw=ws[ws.length-1];
+    if(lw&&lw!=q.lastWatered){q.lastWatered=lw;q.due=add(lw,q.every)}
+    persist(q);render();goTo(q.id);drawCal()};
+}
+
+/* reminders */
+const openBell=()=>{const due=sortedAll().filter(p=>left(p)<=0),many=settings.shelves.length>1;
+  openSheet(`${head('Przypomnienia')}<p>${due.length?`Dziś telefon napisałby: <b>„Podlej: ${due.map(p=>esc(p.name)+(many?` (${esc(shName(shOf(p)))})`:'')).join(', ')}”</b>.`:'Dziś nikt nie czeka na wodę.'}</p>
+  <label for="f-time">Codzienne przypomnienie o</label><input id="f-time" type="time" value="${esc(settings.time)}" style="max-width:160px">
+  ${IS_PWA?pwaBellHTML():'<p class="hint">Jedno zbiorcze powiadomienie dziennie, tylko gdy coś jest do podlania. W tej wersji w Claude powiadomienia nie przychodzą. Działają w wersji zainstalowanej z GitHuba.</p>'}
+  <h4>Pory roku</h4><p class="hint" style="margin-top:0">Na początku kwietnia i października zapytam raz, czy przestawić czasy podlewania na letnie albo zimowe. Możesz też zrobić to od razu:</p>
+  <div class="acts"><button class="btn plain" type="button" id="ssu">Letnie teraz</button><button class="btn plain" type="button" id="swi">Zimowe teraz</button></div>`);
+  $('f-time').onchange=e=>{settings.time=e.target.value||'09:00';persistSettings()};if(IS_PWA)pwaBellBind();
+  $('ssu').onclick=()=>askSeason(true);$('swi').onclick=()=>askSeason(false)};
+
+/* seasons */
+const seasonId=(d=new Date())=>{const m=d.getMonth()+1,y=d.getFullYear();return m>=4&&m<=9?y+'-lato':(m>=10?y:y-1)+'-zima'};
+function checkSeason(){if(!ready)return;const cur=seasonId();
+  if(!settings.season||!plants.length){if(settings.season!=cur){settings.season=cur;persistSettings()}return}
+  if(settings.season==cur||document.body.classList.contains('open'))return;
+  askSeason(cur.endsWith('lato'))}
+function askSeason(toSummer){if(!plants.length){toast('Najpierw postaw jakąś roślinę na półce.');return}
+  const rows=sortedAll().map(p=>{const s=spOf(p.species),from=toSummer?s.w:s.s,to=toSummer?s.s:s.w;return{p,nv:Math.max(1,Math.round(p.every*to/from))}});
+  openSheet(`${head(toSummer?'Wiosna na półce':'Sezon grzewczy')}<p>${toSummer?'Rośliny ruszają ze wzrostem i piją więcej.':'Grzejniki grzeją, a rośliny zwalniają i piją mniej.'} <b>Czy zmienić czasy podlewania na ${toSummer?'letnie':'zimowe'}?</b></p>
+  <div>${rows.map((r,i)=>`<label class="srow"><input type="checkbox" data-i="${i}" ${r.nv!=r.p.every?'checked':''}><span>${esc(r.p.name)}</span><span>co ${r.p.every} → <b>${r.nv}</b> ${dni(r.nv)}</span></label>`).join('')}</div>
+  <p class="hint">Własne ustawienia przeliczam proporcjonalnie do zaleceń dla gatunku. Odznacz rośliny, których nie chcesz zmieniać.</p>
+  <div class="acts" style="margin-top:14px"><button class="btn main" type="button" id="sy">Tak, zmień</button><button class="btn plain" type="button" id="sn">Nie, zostaw</button></div>`);
+  const done=()=>{if(toSummer==seasonId().endsWith('lato')){settings.season=seasonId();persistSettings()}closeSheet()};
+  $('sn').onclick=done;
+  $('sy').onclick=()=>{const t=today();let k=0;sheet.querySelectorAll('.srow input:checked').forEach(c=>{const r=rows[+c.dataset.i],q=byId(r.p.id);if(!q||r.nv==q.every)return;q.every=r.nv;let d=add(q.lastWatered,q.every);if(dn(d)<dn(t))d=t;q.due=d;persist(q);k++});
+    done();render();toast(k?`Zmieniono czasy podlewania: ${k} ${pl(k,'roślina','rośliny','roślin')}.`:'Nic nie zmieniono.')}}
+
+/* look */
+const THEMES=[['kawa','Kawa','#2b1c13','#f6d79a','#245b4f',0],['las','Las','#1e3a30','#e8ac2e','#8a4a2e',0],['noc','Noc','#1c2740','#f2a9b8','#3c5a8a',0],['wino','Malina','#5a2333','#f6d79a','#2e7d6f',0],['krem','Krem','#f1e2c2','#e0a072','#2f6b5c',1],['szalwia','Szałwia','#9bb59a','#f6ecd0','#b8553b',1]];
+const WOODS=[['brzoza','Brzoza','#dcb889','#f3dcae','#ead0a0','#a07a4f'],['dab','Dąb','#b3743f','#e2a866','#d6995c','#6e4123'],['orzech','Orzech','#6b3f22','#93603a','#855530','#3f2414']];
+function applyLook(){const sh=curShelf(),t=THEMES.find(x=>x[0]==sh.wall)||THEMES[0],w=WOODS.find(x=>x[0]==sh.wood)||WOODS[1],s=document.documentElement.style;
+  s.setProperty('--wall',t[2]);s.setProperty('--arc',t[3]);s.setProperty('--low',t[4]);s.setProperty('--hd',t[5]?'#24160d':'#f6d79a');s.setProperty('--hs',t[5]?'#5e4a36':'#dcc28f');
+  s.setProperty('--wood',w[2]);s.setProperty('--woodtop',w[3]);s.setProperty('--woodtop2',w[4]);s.setProperty('--br',w[5])}
+const openLook=()=>{const sh=curShelf();
+  openSheet(`${head('Wygląd półki')}<p class="hint" style="margin-top:0">Półka „${esc(sh.name)}”. Każda półka może wyglądać inaczej.</p><h4>Ściana</h4><div class="looks">${THEMES.filter(t=>own('wall:'+t[0])).map(t=>`<button type="button" data-th="${t[0]}" aria-pressed="${t[0]==sh.wall}"><span class="chip" style="background:linear-gradient(${t[2]} 0 60%,#24160d 60% 65%,${t[4]} 65%)"><i style="border-color:${t[3]}"></i></span>${t[1]}</button>`).join('')}</div>
+  <h4>Drewno</h4><div class="looks">${WOODS.filter(w=>own('wood:'+w[0])).map(w=>`<button type="button" data-wd="${w[0]}" aria-pressed="${w[0]==sh.wood}"><span class="chip" style="background:linear-gradient(${w[3]} 0 32%,#24160d 32% 38%,transparent 38%),repeating-linear-gradient(179deg,transparent 0 5px,rgba(70,35,10,.15) 5px 7px),${w[2]}"></span>${w[1]}</button>`).join('')}</div>`);
+  sheet.onclick=e=>{const b=e.target.closest('[data-th],[data-wd]');if(!b)return;if(b.dataset.th)sh.wall=b.dataset.th;else sh.wood=b.dataset.wd;applyLook();persistSettings();
+    sheet.querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.th==sh.wall));sheet.querySelectorAll('[data-wd]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.wd==sh.wood))}};
+
+/* water all */
+function openWaterAll(){const due=sorted().filter(p=>left(p)<=0);if(!due.length)return;
+  openSheet(`${head('Podlać wszystkie?')}<p style="margin-top:0">Na półce „${esc(curShelf().name)}” czeka ${due.length} ${pl(due.length,'roślina','rośliny','roślin')}. Odznacz te, których dziś nie podlewasz.</p>
+  <div>${due.map((p,i)=>`<label class="srow"><input type="checkbox" data-i="${i}" checked><span>${esc(p.name)}</span><span>${statusOf(p).big}</span></label>`).join('')}</div>
+  <div class="acts" style="margin-top:14px"><button class="btn water" type="button" id="way">${IC.drop}Podlane!</button><button class="btn plain" type="button" id="wan">Anuluj</button></div>`);
+  $('wan').onclick=closeSheet;
+  $('way').onclick=()=>{const t=today(),prev=[];let sum=0;fxAct('water');sheet.querySelectorAll('.srow input:checked').forEach(c=>{const p=byId(due[+c.dataset.i].id);if(!p)return;prev.push(JSON.parse(JSON.stringify(p)));const nq=nextState(p,'water',t);sum+=award(nq,'w',left(p));plants[plants.indexOf(p)]=nq;persist(nq)});
+    closeSheet();if(!prev.length)return;undo=prev;undoPts=sum;addLeaves(sum);idx=0;render();track.scrollLeft=0;navs();toast(`Podlano ${prev.length} ${pl(prev.length,'roślinę','rośliny','roślin')}. Kolejka ułożona na nowo.${sum?` +${sum} ${plL(sum)}`:''}`,true)}}
+$('wall').onclick=openWaterAll;
+
+/* overview */
+function openOverview(){const S=sorted();if(!S.length){toast('Na tej półce nic jeszcze nie stoi.');return}
+  openSheet(`${head(esc(curShelf().name))}<p class="hint" style="margin-top:0">Cała półka w kolejności podlewania. Dotknij rośliny, żeby do niej przejść.</p><div class="ov">${S.map((p,i)=>{const d=left(p);return `<button type="button" class="ovt ${d<0?'late':d==0?'today':''}" data-ov="${esc(p.id)}"><span class="ovn">${i+1}</span>${plantSVG(p,1)}<b>${esc(p.name)}</b><span>${d<0?`${-d} ${dni(d)} po terminie`:d==0?'dziś':d==1?'jutro':`za ${d} dni`}</span></button>`}).join('')}</div>`);
+  sheet.querySelector('.ov').onclick=e=>{const b=e.target.closest('[data-ov]');if(!b)return;closeSheet();goTo(b.dataset.ov,true)}}
+$('dots').onclick=openOverview;
+
+/* shelves */
+function openShelves(edit){const sh=(norm(),settings.shelves);
+  const row=s=>{const ps=plants.filter(p=>shOf(p)==s.id),due=ps.filter(p=>left(p)<=0).length,th=THEMES.find(x=>x[0]==s.wall)||THEMES[0];
+    if(edit==s.id)return `<div class="shr on"><input id="f-shn" maxlength="24" value="${esc(s.name)}" aria-label="Nazwa półki"><button type="button" class="btn main sm" data-shsave="${esc(s.id)}">Zapisz</button></div>${sh.length>1?(ps.length?'<p class="hint">Żeby usunąć tę półkę, przenieś najpierw jej rośliny (Edytuj → Półka).</p>':`<button type="button" class="btn danger" style="width:100%;margin-bottom:10px" data-shdel="${esc(s.id)}">Usuń półkę „${esc(s.name)}”</button>`):''}`;
+    return `<div class="shr ${s.id==settings.cur?'on':''}"><span class="shc" style="background:linear-gradient(${th[2]} 0 55%,#24160d 55% 62%,${th[4]} 62%)"></span><button type="button" class="nm" data-sh="${esc(s.id)}"><b>${esc(s.name)}</b><span>${ps.length} ${pl(ps.length,'roślina','rośliny','roślin')}${due?` · <em>${due} do podlania</em>`:''}</span></button><button type="button" class="ed" data-shed="${esc(s.id)}" aria-label="Zmień nazwę">${IC.pen}</button></div>`};
+  openSheet(`${head('Twoje półki')}${sh.map(row).join('')}<label for="f-nsh">Nowa półka</label><div class="wrow"><input id="f-nsh" maxlength="24" placeholder="np. Sypialnia"><button type="button" class="btn plain" id="nshok">Dodaj</button></div><p class="hint">Rośliny przenosisz między półkami w Edytuj → Półka. Każda półka ma własny kolor ściany i drewna.</p>`);
+  sheet.onclick=e=>{const g=k=>{const el=e.target.closest(`[data-${k}]`);return el&&el.dataset[k]};let v;
+    if(v=g('sh')){settings.cur=v;idx=0;persistSettings();applyLook();render();closeSheet();toast(`Półka „${shName(v)}”`)}
+    else if(v=g('shed'))openShelves(v);
+    else if(v=g('shsave')){const nm=$('f-shn').value.trim();if(!nm){$('f-shn').focus();return}settings.shelves.find(s=>s.id==v).name=nm;persistSettings();render();openShelves()}
+    else if(v=g('shdel')){settings.shelves=settings.shelves.filter(s=>s.id!=v);norm();persistSettings();applyLook();render();openShelves()}};
+  $('nshok').onclick=()=>{const nm=$('f-nsh').value.trim();if(!nm){$('f-nsh').focus();return}const id='s'+Date.now().toString(36),c=curShelf();
+    settings.shelves.push({id,name:nm,wall:THEMES[settings.shelves.length%THEMES.length][0],wood:c.wood});settings.cur=id;idx=0;persistSettings();applyLook();render();closeSheet();toast(`Nowa półka „${nm}” gotowa. Dodaj na nią rośliny przyciskiem +.`)};
+  if(edit)setTimeout(()=>{const x=$('f-shn');if(x)x.focus()},60)}
+$('shb').onclick=()=>openShelves();
+
+/* menu */
+const MI={shelves:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24160d" stroke-width="2.3" stroke-linecap="round"><path d="M3 9h18M3 18h18M6 9v3M18 9v3M6 18v3M18 18v3"/><rect x="8" y="4" width="4" height="5" rx="1" fill="#2e9384"/><rect x="13" y="13" width="4" height="5" rx="1" fill="#cf6a3e"/></svg>',
+ look:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24160d" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2-1 2-2 0-1.5-1.5-2 0-3.2.9-.7 2.4-.3 4-.8 1.7-.5 3-1.8 3-4C21 6.6 17 3 12 3Z" fill="#f6d79a"/><circle cx="7.5" cy="11" r="1.6" fill="#e0574a"/><circle cx="10.5" cy="7" r="1.6" fill="#245b4f"/><circle cx="15.5" cy="7.5" r="1.6" fill="#62b3e3"/><circle cx="8.5" cy="16" r="1.6" fill="#b3743f"/></svg>',bell:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24160d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4Z" fill="#f6d79a"/><path d="M10 21h4"/></svg>',
+ ov:'<svg width="24" height="24" viewBox="0 0 24 24" fill="#f6d79a" stroke="#24160d" stroke-width="2.2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+ shop:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24160d" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8h16l-1.5 12h-13Z" fill="#f6d79a"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke-linecap="round"/><path d="M9 16c0-3 2-5 6-5 0 4-3 5-6 5Z" fill="#7cc06a" stroke-width="1.6"/></svg>',
+ fx:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24160d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4Z" fill="#f6d79a"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+ tut:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24160d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4Z" fill="#f6d79a"/><path d="M20 5h-2v13"/><path d="M7 9h5M7 13h5"/></svg>',
+ about:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24160d" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="#f6d79a"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.2" fill="#24160d"/></svg>'};
+function openMenu(){openSheet(`${head('Menu')}${[['shelves','Półki','Zmień, dodaj albo nazwij półkę'],['shop','Sklepik','Wydaj listki na ozdoby i dodatki'],['look','Wygląd półki','Kolor ściany i drewno'],['ov','Cała półka','Wszystkie rośliny w kolejce'],['bell','Przypomnienia','Godzina i pory roku'],['fx','Dźwięki i animacje','Dźwięk, wibracje i goście na półce'],['tut','Samouczek','Pokaż jeszcze raz, jak to działa'],['about','O aplikacji','Kopia zapasowa i informacje']].map(([k,t,d])=>`<button type="button" class="mrow" data-mn="${k}"><span class="mi">${MI[k]}</span><span>${t}<small>${d}</small></span></button>`).join('')}`);sheet.classList.add('dk');
+  sheet.onclick=e=>{const b=e.target.closest('[data-mn]');if(!b)return;({shelves:()=>openShelves(),shop:()=>openShop(),look:openLook,ov:openOverview,bell:openBell,fx:openFx,tut:startTut,about:openAbout})[b.dataset.mn]()}}
+$('menu').onclick=openMenu;
+
+/* about + backup */
+let dlP=null;
+const bmsg=h=>{const el=$('bmsg');if(el)el.innerHTML=h};
+function openAbout(){const nW=plants.reduce((a,p)=>a+(p.log||[]).filter(e=>e.t=='w').length,0),ns=settings.shelves.length;
+  openSheet(`${head('O aplikacji')}<div class="about"><b>Półka</b><span>wersja próbna 0.6</span></div>
+  <p>Przypomina o podlewaniu roślin doniczkowych. Najbardziej spragniona roślina zawsze stoi z lewej, a „Gleba wilgotna” przesuwa termin, gdy ziemia jeszcze nie przeschła.</p>
+  <div class="stats"><div><b>${plants.length}</b><span>${pl(plants.length,'roślina','rośliny','roślin')} na ${ns} ${pl(ns,'półce','półkach','półkach')}</span></div><div><b>${nW}</b><span>zapisanych podlań</span></div></div>
+  <h4>Kopia zapasowa</h4><p class="hint" style="margin-top:0">Zapisz wszystkie półki, rośliny i historię do pliku. Przyda się przy zmianie telefonu i przy przejściu na wersję na Androida.</p>
+  <div class="acts"><button class="btn main" type="button" id="bexp">Zapisz kopię</button><label class="btn plain" for="bimp">Wczytaj kopię</label></div><input type="file" id="bimp" accept=".json,application/json" hidden>
+  <div id="bmsg"></div>
+  <h4>Twoje dane</h4><p class="hint" style="margin-top:0">${col?'Rośliny zapisują się na Twoim koncie Claude i widzisz je tylko Ty.':IS_PWA?'Rośliny zapisują się w pamięci tego telefonu. Rób czasem kopię zapasową, zwłaszcza przed zmianą telefonu.':'Rośliny zapisują się w tej przeglądarce.'}</p>`);
+  $('bexp').onclick=exportBackup;$('bimp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)f.text().then(importBackup,()=>bmsg('<p class="errm">Nie udało się odczytać pliku.</p>'))}}
+async function exportBackup(){const data=JSON.stringify({app:'polka',version:1,exported:new Date().toISOString(),plants,settings},null,1),fn=`polka-kopia-${today()}.json`;
+  if(IS_PWA){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000);bmsg(`<p class="okm">Kopia zapisana w Pobranych: ${esc(fn)}</p>`);return}
+  let dl=null;try{dl=await (dlP||(dlP=window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)))}catch(e){}
+  if(dl){try{await dl.save({filename:fn,data:new Blob([data],{type:'application/json'})});bmsg(`<p class="okm">Kopia zapisana: ${esc(fn)}</p>`);return}catch(e){if(e&&e.code=='declined'){bmsg('<p class="hint">Zapis anulowany.</p>');return}}}
+  bmsg(`<p class="hint">Nie mogę tu zapisać pliku. Skopiuj tekst kopii i zachowaj go, np. w notatce albo mailu do siebie:</p><textarea id="bt" readonly style="min-height:110px;font-size:13px">${esc(data)}</textarea><button type="button" class="btn plain" id="bcp" style="width:100%;margin-top:8px">Kopiuj do schowka</button>`);
+  $('bcp').onclick=()=>{const ok=()=>toast('Skopiowano kopię do schowka.');try{navigator.clipboard.writeText(data).then(ok,()=>$('bt').select())}catch(e){$('bt').select()}}}
+const DRX=/^\d{4}-\d\d-\d\d$/;
+function cleanPlant(p){if(!p||typeof p!='object'||typeof p.id!='string'||typeof p.name!='string'||!DRX.test(p.due||''))return null;
+  return{id:p.id.slice(0,40),name:p.name.slice(0,30),species:SP.some(s=>s.k==p.species)?p.species:'monstera',pot:POTS.some(x=>x[0]==p.pot)?p.pot:'terakota',pattern:PATS.some(x=>x[0]==p.pattern)?p.pattern:'gladka',
+    every:Math.max(1,Math.min(90,Math.round(+p.every)||7)),moist:Math.max(1,Math.min(30,Math.round(+p.moist)||2)),lastWatered:DRX.test(p.lastWatered||'')?p.lastWatered:p.due,due:p.due,repotted:DRX.test(p.repotted||'')?p.repotted:'',
+    notes:String(p.notes||'').slice(0,300),shape:typeof p.shape=='string'?p.shape.slice(0,20):'',plaque:typeof p.plaque=='string'?p.plaque.slice(0,20):'',deco:{l:String((p.deco||{}).l||'').slice(0,20),r:String((p.deco||{}).r||'').slice(0,20)},streak:Math.max(0,Math.min(999,Math.round(+p.streak)||0)),shelf:typeof p.shelf=='string'?p.shelf.slice(0,40):'',log:Array.isArray(p.log)?p.log.filter(e=>e&&DRX.test(e.d||'')&&(e.t=='w'||e.t=='m')).map(e=>({d:e.d,t:e.t})).slice(-500):[]}}
+function importBackup(text){let j=null;try{j=JSON.parse(text)}catch(e){}
+  if(!j||j.app!='polka'||!Array.isArray(j.plants)){bmsg('<p class="errm">To nie jest plik kopii Półki.</p>');return}
+  const P=j.plants.map(cleanPlant).filter(Boolean),S=j.settings&&typeof j.settings=='object'?j.settings:{};
+  const shelves=Array.isArray(S.shelves)?S.shelves.filter(x=>x&&typeof x.id=='string'&&typeof x.name=='string').map(x=>({id:x.id.slice(0,40),name:x.name.slice(0,24),wall:THEMES.some(t=>t[0]==x.wall)?x.wall:'kawa',wood:WOODS.some(w=>w[0]==x.wood)?x.wood:'dab'})):[];
+  const ns={time:/^\d\d:\d\d$/.test(S.time||'')?S.time:'09:00',shelves,cur:typeof S.cur=='string'?S.cur:''};
+  if(typeof S.season=='string')ns.season=S.season;if(THEMES.some(t=>t[0]==S.wall))ns.wall=S.wall;if(WOODS.some(w=>w[0]==S.wood))ns.wood=S.wood;if(S.tut)ns.tut=1;ns.leaves=Math.max(0,Math.min(99999,Math.round(+S.leaves)||0));if(Array.isArray(S.own))ns.own=S.own.filter(x=>typeof x=='string'&&CATI[x]);if(S.fx&&typeof S.fx=='object'){ns.fx={};['snd','vib','live','guests'].forEach(k=>{if(S.fx[k]===false)ns.fx[k]=false})}
+  const dt=new Date(j.exported),when=isNaN(dt)?'nieznanej daty':dt.toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'}),k=Math.max(1,shelves.length);
+  bmsg(`<div class="confirm"><p>Kopia z ${esc(when)}: ${P.length} ${pl(P.length,'roślina','rośliny','roślin')} na ${k} ${pl(k,'półce','półkach','półkach')}. Zastąpić nią obecne dane?</p><div class="acts"><button class="btn danger" type="button" id="biy">Tak, zastąp</button><button class="btn plain" type="button" id="bin">Anuluj</button></div></div>`);
+  $('bin').onclick=()=>bmsg('');
+  $('biy').onclick=()=>{const old=plants.map(p=>p.id);plants=P;settings=ns;norm();old.filter(id=>!plants.some(p=>p.id==id)).forEach(unpersist);plants.forEach(persist);persistSettings();
+    idx=0;applyLook();render();closeSheet();toast(`Wczytano kopię: ${plants.length} ${pl(plants.length,'roślina','rośliny','roślin')}.`)}}
+
+/* demo */
+function demo(){const t=today(),D=[['Monia','monstera',7,2,-1,'terakota','gladka'],['Feliks','fikus',8,2,0,'krem','paski'],['Zenek','zamiokulkas',14,4,3,'grafit','groszki'],['Pola','paproc',4,1,1,'mieta','gladka'],['Pepi','pieprzowka',10,3,6,'musztarda','zygzak'],['Ola','epipremnum',7,2,2,'malina','gladka']];
+  D.forEach(([name,species,every,moist,o,pot,pattern],i)=>{const due=add(t,o),lw=add(due,-every),p={id:'demo'+i+Date.now().toString(36),name,species,pot,pattern,every,moist,lastWatered:lw,due,repotted:add(t,-120-i*90),notes:'',log:[],shelf:curShelf().id};
+    for(let k=0,d=dn(lw);k<8;k++){p.log.unshift({d:fromDn(d),t:'w'});if(k==2)p.log.unshift({d:fromDn(d-2),t:'m'});d-=every+(k%3==1?moist:0)}
+    p.log.sort((a,b)=>a.d<b.d?-1:1);plants.push(p);persist(p)});
+  idx=0;render();toast('Wstawiono 6 przykładowych roślin. Możesz je edytować albo usunąć.')}
+
+const LEAF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15Z" fill="#7cc06a" stroke="#24160d" stroke-width="2" stroke-linejoin="round"/><path d="M5 19L14 10" stroke="#24160d" stroke-width="1.8" stroke-linecap="round"/></svg>';
+/* ---------- leaves + shop ---------- */
+const plL=n=>pl(n,'listek','listki','listków');
+const CATALOG=[],CATI={};
+const addI=(id,tab,name,price,prev,where)=>{const o={id,tab,name,price,prev,where};CATALOG.push(o);CATI[id]=o};
+const own=id=>!CATI[id]||(settings.own||[]).includes(id);
+const potPrev=(ck,pk,shp)=>`<svg viewBox="30 150 140 95">${potSVG(ck,pk||'gladka',shp).base}${potSVG(ck,pk||'gladka',shp).rim}</svg>`;
+[['dziadek','Dziadek do orzechów',60],['lampka','Lampka',45],['kula','Kula śnieżna',40],['kotek','Czarny kotek, siedzący',30],['kotek2','Rudy kotek, leżący',30],['konewka','Mała konewka',25],['ksiazki','Stosik książek',20],['kaktus','Mini kaktus',20],['swieczka','Świeczka',15],['kubek','Kubek',15]]
+ .forEach(([k,n,c])=>{const h={dziadek:88,lampka:80,kula:50,kotek:54,kotek2:38,swieczka:50,kubek:40,ksiazki:30,konewka:40,kaktus:50}[k]||60,w=Math.max(h*.9,64);addI('deco:'+k,'deco',n,c,()=>`<svg viewBox="${-w/2+(k=='konewka'?8:0)} ${-h-3} ${w} ${h+6}">${deco(k)}</svg>`,'Edytuj → Ozdoby')});
+[['oliwka',15],['roz',15],['lawenda',15],['butelka',15],['cegla',15]].forEach(([k,c])=>addI('pot:'+k,'pot','Kolor: '+POTN[k].toLowerCase(),c,()=>potPrev(k),'Edytuj → Doniczka'));
+[['kratka','Kratka'],['fale','Fale'],['kwiatki','Kwiatki'],['pasy','Pasy']].forEach(([k,n])=>addI('pat:'+k,'pot','Wzór: '+n.toLowerCase(),20,()=>potPrev('krem',k),'Edytuj → Doniczka'));
+addI('shape:misa','pot','Niska misa',40,()=>potPrev('turkus','gladka','misa'),'Edytuj → Kształt');
+addI('shape:kosz','pot','Wiklinowy kosz',45,()=>potPrev('krem','gladka','kosz'),'Edytuj → Kształt');
+THEMES.push(['musztarda','Musztarda','#5e4413','#f6d79a','#2f5e48',0],['lawenda','Lawenda','#3e3358','#f2c9a0','#2e6f62',0],['morze','Morze','#173d46','#f2a07a','#b8553b',0],['pudrowa','Pudrowa','#e9c9c3','#f7e6d6','#3c6b5a',1]);
+WOODS.push(['wisnia','Wiśnia','#8f3f2a','#b8604a','#a85240','#4a1d12'],['bielony','Bielony dąb','#e7dccb','#f6efe3','#ece2d2','#a8957a']);
+THEMES.slice(-4).forEach(t=>addI('wall:'+t[0],'room','Ściana: '+t[1].toLowerCase(),30,()=>`<span class="chip" style="height:76px;background:linear-gradient(${t[2]} 0 60%,#24160d 60% 65%,${t[4]} 65%)"><i style="border-color:${t[3]}"></i></span>`,'Menu → Wygląd półki'));
+WOODS.slice(-2).forEach(w=>addI('wood:'+w[0],'room','Drewno: '+w[1].toLowerCase(),25,()=>`<span class="chip" style="height:76px;background:linear-gradient(${w[3]} 0 32%,#24160d 32% 38%,transparent 38%),repeating-linear-gradient(179deg,transparent 0 5px,rgba(70,35,10,.15) 5px 7px),${w[2]}"></span>`,'Menu → Wygląd półki'));
+const PLQ=[['','Orzech'],['brzoza','Brzozowa'],['zielona','Zielona malowana'],['kreda','Tablica kredowa'],['emalia','Emaliowana']];
+[['brzoza',25],['zielona',30],['kreda',35],['emalia',45]].forEach(([k,c])=>addI('plq:'+k,'plq','Plakietka: '+PLQ.find(x=>x[0]==k)[1].toLowerCase(),c,()=>`<div class="pp pl-${k}">Imię</div>`,'Edytuj → Plakietka'));
+function updLv(pop){const el=$('lvn');if(!el)return;el.textContent=settings.leaves||0;if(pop){const b=$('lv');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}
+function floatPlus(n){const card=track.children[idx]&&track.children[idx].querySelector('.status'),rc=card?card.getBoundingClientRect():{left:innerWidth/2-20,top:innerHeight/2};
+  const s=document.createElement('div');s.className='plusf';s.textContent='+'+n;s.style.left=(rc.left+(rc.width||0)*.75)+'px';s.style.top=(rc.top-6)+'px';document.body.appendChild(s);
+  const a=s.animate([{transform:'translateY(0)',opacity:0},{transform:'translateY(-14px)',opacity:1,offset:.25},{transform:'translateY(-60px)',opacity:0}],{duration:1300,easing:'ease-out'});a.onfinish=()=>s.remove()}
+function addLeaves(n){if(!n)return;settings.leaves=Math.max(0,(settings.leaves||0)+n);persistSettings();updLv(n>0);if(n>0)floatPlus(n)}
+let undoPts=0;
+function award(p,kind,d){const t=today();if(!p.aw||p.aw.d!=t)p.aw={d:t};if(p.aw[kind])return 0;p.aw[kind]=1;
+  if(kind=='m')return 1;
+  if(d>=0&&d<=1){p.streak=(p.streak||0)+1;return 3+(p.streak%5==0?10:0)}
+  if(d<0)p.streak=0;return 1}
+function newPlantAward(){const t=today();if(!settings.npd||settings.npd.d!=t)settings.npd={d:t,c:0};if(settings.npd.c>=3)return 0;settings.npd.c++;addLeaves(5);return 5}
+let shopTab='deco';
+function openShop(keep){const L=settings.leaves||0,st=keep?sheet.scrollTop:0,items=CATALOG.filter(i=>i.tab==shopTab);
+  openSheet(`${head('Sklepik')}<div class="bal">${LEAF}<b>${L}</b> ${plL(L)}</div>
+  <details class="how"><summary>Jak zdobywać listki?</summary><ul><li>Podlanie w terminie (w dniu terminu albo dzień wcześniej): <b>+3</b></li><li>Co 5. podlanie z rzędu w terminie: dodatkowo <b>+10</b></li><li>Podlanie po terminie albo za wcześnie: <b>+1</b></li><li>„Gleba wilgotna”: <b>+1</b></li><li>Nowa roślina: <b>+5</b> (do 3 dziennie)</li></ul><p>Każda roślina daje listki raz dziennie za podlanie i raz za sprawdzenie ziemi. „Cofnij” zabiera przyznane listki.</p></details>
+  <div class="pat tabs">${[['deco','Ozdoby'],['pot','Doniczki'],['room','Ściany i półki'],['plq','Plakietki']].map(([k,n])=>`<button type="button" data-tab="${k}" aria-pressed="${k==shopTab}">${n}</button>`).join('')}</div>
+  <div class="shopg">${items.map(i=>{const has=own(i.id),can=L>=i.price;return `<div class="it${has?' has':''}"><div class="ip">${i.prev()}</div><b>${i.name}</b>${has?'<span class="own">✓ Masz</span>':`<button type="button" class="pvw" data-pv="${i.id}">Podgląd</button><button type="button" class="buy" data-buy="${i.id}"${can?'':' disabled'}>${can?`Kup · ${i.price}`:`${i.price} · brakuje ${i.price-L}`}</button>`}</div>`}).join('')}</div>
+  <p class="hint">Kupioną rzecz możesz ustawić przy dowolnej liczbie roślin.</p>`);
+  syncDefs();sheet.scrollTop=st;
+  sheet.onclick=e=>{let b;if(b=e.target.closest('[data-tab]')){shopTab=b.dataset.tab;openShop()}else if(b=e.target.closest('[data-pv]')){startPreview(b.dataset.pv)}else if(b=e.target.closest('[data-buy]')){if(b.dataset.sure)buy(b.dataset.buy);else{b.dataset.sure=1;b.textContent='Na pewno? Kup';b.classList.add('sure')}}}}
+function buy(id){const i=CATI[id];if(!i||own(id))return;const L=settings.leaves||0;if(L<i.price)return;settings.leaves=L-i.price;settings.own=[...(settings.own||[]),id];persistSettings();updLv();openShop(true);toast(`Kupiono: ${i.name}. Ustawisz to w: ${i.where}.`)}
+let PV=null;
+function startPreview(id){const i=CATI[id];if(!i)return;const [cat,key]=id.split(':'),p=sorted()[idx],sh=curShelf();
+  if(cat!='wall'&&cat!='wood'&&!p){toast('Najpierw postaw roślinę na półce, żeby zobaczyć podgląd.');return}
+  const bak=p?JSON.parse(JSON.stringify({deco:p.deco||{l:'',r:''},pot:p.pot,pattern:p.pattern,shape:p.shape||'klasyczna',plaque:p.plaque||''})):null;
+  const side=cat=='deco'&&bak.deco.r&&!bak.deco.l?'l':'r';
+  PV={id,cat,key,side,p:p?p.id:null,bak,wall:sh.wall,wood:sh.wood};
+  PV.mut=(q,s2)=>{if(q){if(cat=='deco'){const d={l:PV.bak.deco.l||'',r:PV.bak.deco.r||''};d[PV.side]=key;q.deco=d}if(cat=='pot')q.pot=key;if(cat=='pat')q.pattern=key;if(cat=='shape')q.shape=key;if(cat=='plq')q.plaque=key}
+    if(s2){if(cat=='wall')s2.wall=key;if(cat=='wood')s2.wood=key}};
+  PV.mut(p,sh);closeSheet();document.body.classList.add('pv');showPvBar();applyLook();render()}
+function showPvBar(){const i=CATI[PV.id],L=settings.leaves||0,can=L>=i.price,p=byId(PV.p),bar=$('pvbar'),room=PV.cat=='wall'||PV.cat=='wood';
+  bar.innerHTML=`<div class="pvt"><b>Podgląd: ${esc(i.name)}</b><small>${p&&!room?'przy roślinie '+esc(p.name):'na całej półce'}</small></div>${PV.cat=='deco'?`<div class="pvs pat"><button type="button" data-side="l" aria-pressed="${PV.side=='l'}">Po lewej</button><button type="button" data-side="r" aria-pressed="${PV.side=='r'}">Po prawej</button></div>`:''}<div class="pvb"><button type="button" class="btn plain" id="pvx">Wróć</button><button type="button" class="btn main" id="pvk"${can?'':' disabled'}>${can?'Kup · '+i.price:'brakuje '+(i.price-L)}</button></div>`;
+  bar.hidden=false;$('pvx').onclick=()=>endPreview(false);$('pvk').onclick=()=>endPreview(true);
+  bar.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>{PV.side=b.dataset.side;const q=byId(PV.p);PV.mut(q,null);showPvBar();render()})}
+function endPreview(buyIt){if(!PV)return;const pv=PV;PV=null;document.body.classList.remove('pv');$('pvbar').hidden=true;
+  let i=null,p=null,bought=false;
+  try{i=CATI[pv.id];p=byId(pv.p);const sh=curShelf(),room=pv.cat=='wall'||pv.cat=='wood';
+    if(buyIt&&(settings.leaves||0)>=i.price){pv.mut(p,sh);settings.leaves-=i.price;settings.own=[...(settings.own||[]),pv.id];if(p&&!room)persist(p);persistSettings();updLv();bought=true}
+    else{if(p&&pv.bak)Object.assign(p,pv.bak);sh.wall=pv.wall;sh.wood=pv.wood}}catch(e){}
+  try{applyLook();render()}catch(e){}
+  if(bought)toast(`Kupiono: ${i.name}${p&&pv.cat!='wall'&&pv.cat!='wood'?(pv.cat=='deco'?(pv.side=='l'?' i postawiono po lewej stronie rośliny ':' i postawiono po prawej stronie rośliny ')+p.name:' i ustawiono przy roślinie '+p.name):' i ustawiono na półce'}. Zmienisz to w Edytuj.`);else openShop(true)}
+$('lv').onclick=()=>openShop();
+
+/* ---------- tutorial ---------- */
+const TUT=[
+ {t:'Witaj na Półce!',x:'Pokażę Ci w kilku krokach, jak to działa. Zajmie to pół minuty.'},
+ {sel:()=>track.children[idx]&&track.children[idx].querySelector('.pw'),t:'Roślina na półce',x:'Tu stoi roślina, która najbardziej chce pić. Przesuń palcem w bok, żeby zobaczyć kolejne. Stoją w kolejce od najpilniejszej.'},
+ {sel:()=>track.children[idx]&&track.children[idx].querySelector('.status'),t:'Termin podlania',x:'Tu widzisz, ile dni zostało. Gdy termin minie, roślina zacznie wyglądać na przesuszoną.'},
+ {sel:()=>track.children[idx]&&track.children[idx].querySelector('[data-a=water]'),t:'Podlana',x:'Dotknij, gdy podlejesz. Roślina przesunie się dalej w kolejce. Przytrzymaj dłużej, żeby wybrać inny dzień, np. wczoraj.'},
+ {sel:()=>track.children[idx]&&track.children[idx].querySelector('[data-a=moist]'),t:'Gleba wilgotna',x:'Gdy ziemia jest jeszcze wilgotna, termin przesunie się o kilka dni. Sprawdź wtedy, czy w osłonce nie stoi woda.'},
+ {sel:()=>track.children[idx]&&track.children[idx].querySelector('.more'),t:'Historia i edycja',x:'Historia pokazuje kalendarz podlań. W edycji zmienisz gatunek, doniczkę, ozdoby i plakietkę.'},
+ {sel:()=>$('dots').children.length?$('dots'):null,t:'Cała półka',x:'Dotknij kropek albo licznika na plakietce, żeby zobaczyć wszystkie rośliny naraz.'},
+ {sel:()=>$('wall').hidden?null:$('wall'),t:'Podlej wszystkie',x:'Gdy kilka roślin czeka na wodę, podlejesz je jednym przyciskiem.'},
+ {sel:()=>$('shb'),t:'Twoje półki',x:'Możesz mieć kilka półek, np. Salon i Sypialnia. Każda może wyglądać inaczej.'},
+ {sel:()=>$('lv'),t:'Listki',x:'Za podlewanie w terminie zbierasz listki. W sklepiku wymienisz je na ozdoby, doniczki, ściany i plakietki.'},
+ {sel:()=>$('menu'),t:'Menu',x:'Tu są półki, wygląd, sklepik, przypomnienia, dźwięki i kopia zapasowa. Samouczek też tu znajdziesz.'},
+ {sel:()=>$('add'),t:'Dodaj roślinę',x:'Dodaj swoją roślinę. Podpowiem, jak często ją podlewać.',last:1}
+];
+let tutI=-1,tutList=[];
+function tutEl(){let el=$('tut');if(!el){el=document.createElement('div');el.id='tut';el.className='tut';el.innerHTML='<div class="tspot" id="tspot"></div><div class="tcard" id="tcard" role="dialog" aria-live="polite"></div>';document.body.appendChild(el)}return el}
+function startTut(){closeSheet();tutList=TUT.slice();tutI=0;document.body.classList.add('tutting');tutEl().hidden=false;showTut()}
+function endTut(){tutI=-1;document.body.classList.remove('tutting');const el=$('tut');if(el)el.hidden=true;if(!settings.tut){settings.tut=1;persistSettings()}}
+function showTut(){const st=tutList[tutI];if(!st)return endTut();$('toast').classList.remove('show');
+  const target=st.sel?st.sel():null;if(st.sel&&(!target||!target.getClientRects().length)){tutI++;return showTut()}
+  const spot=$('tspot'),card=$('tcard'),vw=innerWidth,vh=innerHeight;
+  const n=tutList.length,empty=!plants.length&&tutI==0;
+  card.innerHTML=`<div class="tnum">${tutI+1} / ${n}</div><b>${st.t}</b><p>${st.x}</p><div class="tbtn">${empty?`<button type="button" class="lnk" id="tskip">Pomiń</button><button type="button" class="btn plain" id="tnodemo">Bez przykładów</button><button type="button" class="btn main" id="tdemo">Pokaż na przykładach</button>`:`<button type="button" class="lnk" id="tskip">${st.last?'':'Pomiń'}</button><button type="button" class="btn main" id="tnext">${st.last?'Zaczynamy':'Dalej'}</button>`}</div>`;
+  if(target){const r=target.getBoundingClientRect(),pad=8;
+    spot.style.cssText=`left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px;border-radius:${target.classList.contains('ib')?'50%':'16px'};opacity:1`;
+    const below=r.top+r.height/2<vh/2,cw=Math.min(360,vw-32),cx=Math.max(16,Math.min(vw-cw-16,r.left+r.width/2-cw/2));
+    card.style.cssText=`width:${cw}px;left:${cx}px;`+(below?`top:${Math.min(vh-200,r.bottom+pad+14)}px`:`bottom:${Math.min(vh-200,vh-r.top+pad+14)}px`)}
+  else{spot.style.cssText=`left:${vw/2}px;top:${vh/2}px;width:0;height:0;opacity:1;border-width:0`;const cw=Math.min(360,vw-32);card.style.cssText=`width:${cw}px;left:${(vw-cw)/2}px;top:${Math.max(80,vh/2-120)}px`}
+  const sk=$('tskip');if(sk)sk.onclick=endTut;
+  const nx=$('tnext');if(nx){nx.onclick=()=>{if(st.last){endTut();return}tutI++;showTut()};setTimeout(()=>nx.focus(),50)}
+  const dm=$('tdemo');if(dm)dm.onclick=()=>{demo();setTimeout(()=>{tutI=1;showTut()},400)};
+  const nd=$('tnodemo');if(nd)nd.onclick=()=>{tutI=1;showTut()}}
+addEventListener('resize',()=>{if(tutI>=0)showTut()});
+function maybeTut(){if(!ready||settings.tut||tutI>=0||document.body.classList.contains('open'))return;startTut()}
+
+/* ---------- PWA (GitHub Pages version only) ---------- */
+const IS_PWA=!!document.querySelector('link[rel=manifest]');
+let swReg=null,dueT=null;
+async function pwaInit(){if(!IS_PWA||!('serviceWorker' in navigator))return;
+  try{swReg=await navigator.serviceWorker.register('./sw.js');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}pushDue();regPeriodic()}catch(e){}}
+async function regPeriodic(){try{const reg=swReg||await navigator.serviceWorker.ready;if(!('Notification' in window)||Notification.permission!=='granted')return 'off';
+  if(!('periodicSync' in reg))return 'brak';let st='prompt';try{st=(await navigator.permissions.query({name:'periodic-background-sync'})).state}catch(e){}
+  if(st!=='granted')return 'nie';await reg.periodicSync.register('polka-check',{minInterval:6*3600*1000});return 'ok'}catch(e){return 'err'}}
+function pushDue(){if(!IS_PWA||!('caches' in window))return;clearTimeout(dueT);dueT=setTimeout(async()=>{try{const c=await caches.open('polka-data');
+  await c.put('./__due.json',new Response(JSON.stringify({time:settings.time||'09:00',plants:plants.map(p=>({n:p.name,d:p.due}))}),{headers:{'Content-Type':'application/json'}}))}catch(e){}},300)}
+async function pwaStatus(){const el=$('nst');if(!el)return;if(!('Notification' in window)){el.innerHTML='<p class="errm">Ta przeglądarka nie obsługuje powiadomień.</p>';return}
+  const perm=Notification.permission,bg=await regPeriodic();
+  el.innerHTML=perm==='granted'?(bg==='ok'?'<p class="okm">Powiadomienia włączone. Sprawdzanie w tle działa.</p>':`<p class="okm" style="margin-bottom:2px">Powiadomienia włączone.</p><p class="hint" style="margin-top:0">${bg==='brak'?'Sprawdzanie w tle nie jest dostępne w tej przeglądarce. Użyj Chrome na Androidzie.':'Sprawdzanie w tle jeszcze nie działa. Zainstaluj aplikację na ekranie głównym (Chrome → menu ⋮ → Zainstaluj aplikację) i otwieraj ją przez kilka dni, wtedy Android je włączy.'}</p>`)
+    :perm==='denied'?'<p class="errm">Powiadomienia są zablokowane. Odblokuj je w ustawieniach telefonu: Aplikacje → Półka (albo Chrome) → Powiadomienia.</p>':'<p class="hint" style="margin-top:0">Powiadomienia są wyłączone.</p>';
+  const on=$('non');if(on)on.hidden=perm==='granted'||perm==='denied';const tb=$('ntest');if(tb)tb.hidden=perm!=='granted'}
+function pwaBellHTML(){return `<h4>Powiadomienia na tym telefonie</h4><div id="nst"></div><div class="acts" style="margin-top:6px"><button class="btn main" type="button" id="non">Włącz powiadomienia</button><button class="btn plain" type="button" id="ntest">Wyślij próbne</button></div>
+  <p class="hint">Telefon sprawdza rośliny w tle mniej więcej raz dziennie, po ustawionej godzinie. Dokładną porę wybiera Android. Powiadomienie przychodzi tylko wtedy, gdy któraś roślina ma termin albo jest po terminie, i przypomina codziennie, dopóki jej nie podlejesz.</p>`}
+function pwaBellBind(){const on=$('non'),tb=$('ntest');
+  if(on)on.onclick=async()=>{try{await Notification.requestPermission()}catch(e){}pushDue();pwaStatus()};
+  if(tb)tb.onclick=async()=>{try{const reg=swReg||await navigator.serviceWorker.ready;await reg.showNotification('Półka działa',{body:'Tak będą wyglądać przypomnienia o podlewaniu.',icon:'./icons/icon-192.png',badge:'./icons/badge-96.png',tag:'polka-test',lang:'pl'})}catch(e){toast('Nie udało się wysłać powiadomienia.')}};
+  pwaStatus()}
+
+/* ---------- live wall, guests, sound ---------- */
+const fx=k=>!(settings.fx&&settings.fx[k]===false);
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){AC=null}}if(AC&&AC.state=='suspended'){try{AC.resume()}catch(e){}}return AC}
+function tone(a,type,f0,f1,t0,dur,vol,filt){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+  g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.015);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+  let n=o;if(filt){const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=filt;o.connect(f);n=f}n.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
+function snd(kind){if(!fx('snd'))return;const a=ac();if(!a)return;const t=a.currentTime+.01;
+  try{
+  if(kind=='water'){const len=Math.floor(a.sampleRate*.45),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2);
+    const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=buf;f.type='bandpass';f.frequency.value=900;f.Q.value=.9;g.gain.value=.32;s.connect(f);f.connect(g);g.connect(a.destination);s.start(t);
+    for(let i=0;i<4;i++){const f0=480+Math.random()*420;tone(a,'sine',f0,f0*1.7,t+.08+i*.07+Math.random()*.03,.07,.1)}}
+  if(kind=='moist'){tone(a,'triangle',190,150,t,.07,.25,900);tone(a,'triangle',170,130,t+.13,.07,.2,900)}
+  if(kind=='undo'){tone(a,'sine',520,300,t,.16,.12)}
+  if(kind=='meow'){tone(a,'sawtooth',520,800,t,.22,.09,1500);tone(a,'sawtooth',800,430,t+.2,.32,.08,1300)}
+  if(kind=='chirp'){tone(a,'sine',2500,3600,t,.07,.08);tone(a,'sine',2700,3900,t+.11,.07,.07)}
+  }catch(e){}}
+function buzz(p){if(!fx('vib'))return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function fxAct(a){if(a=='water'){snd('water');buzz([25,40,25])}else{snd('moist');buzz(15)}}
+
+/* sky */
+let skyOv='auto';
+function phase(){if(skyOv!='auto')return skyOv;const d=new Date(),h=d.getHours()+d.getMinutes()/60;return h>=6&&h<10.5?'rano':h>=6&&h<15?'poludnie':h>=6&&h<19?'popoludnie':h>=6&&h<23?'wieczor':'noc'}
+const isXmas=()=>{const d=new Date();return d.getMonth()==11||(d.getMonth()==0&&d.getDate()<=6)};
+function updateSky(){document.body.classList.remove('xmas');delete document.body.dataset.phase}
+
+/* guests */
+const MAINEL=document.querySelector('main');
+const CAT0=`<svg viewBox="0 0 120 74" aria-hidden="true"><defs><linearGradient id="catg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b26a"/><stop offset="1" stop-color="#d4843b"/></linearGradient></defs>
+<rect class="lg b" x="80" y="44" width="7" height="26" rx="3.5" fill="#c37633" stroke="#2b1b10" stroke-width="2"/><rect class="lg a" x="30" y="44" width="7" height="26" rx="3.5" fill="#c37633" stroke="#2b1b10" stroke-width="2"/>
+<path d="M96 40C114 34 120 16 110 4" fill="none" stroke="#2b1b10" stroke-width="10" stroke-linecap="round"/><path d="M96 40C114 34 120 16 110 4" fill="none" stroke="#e39a4f" stroke-width="6" stroke-linecap="round"/>
+<path d="M26 30C30 18 62 16 84 20C98 22 103 34 99 44C95 55 40 57 30 51C22 47 22 38 26 30Z" fill="url(#catg)" stroke="#2b1b10" stroke-width="2.4"/>
+<path d="M40 48C55 54 80 53 92 47" fill="none" stroke="#f7d3a0" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M52 20q5 8 0 15M64 19q5 8 0 15M76 20q5 8 0 14" fill="none" stroke="#b8662a" stroke-width="3" stroke-linecap="round"/>
+<path d="M9 17L11 2L22 12Z" fill="#e8a258" stroke="#2b1b10" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 12L33 1L35 17Z" fill="#e8a258" stroke="#2b1b10" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="22" cy="27" r="15" fill="url(#catg)" stroke="#2b1b10" stroke-width="2.4"/><path d="M12 9l1 6 5-3z" fill="#f2a0a0"/>
+<ellipse cx="14" cy="25" rx="2.2" ry="3" fill="#2b1b10"/><ellipse cx="25" cy="25" rx="2.2" ry="3" fill="#2b1b10"/><circle cx="13.5" cy="24" r=".8" fill="#fff"/><circle cx="24.5" cy="24" r=".8" fill="#fff"/>
+<path d="M18 31l2 2 2-2z" fill="#d86f6f"/><path d="M2 30h9M3 34l8-2M30 30h9M30 32l8 2" stroke="#2b1b10" stroke-width="1" stroke-linecap="round"/>
+<rect class="lg b" x="36" y="46" width="8" height="26" rx="4" fill="#e39a4f" stroke="#2b1b10" stroke-width="2.2"/><rect class="lg a" x="86" y="46" width="8" height="26" rx="4" fill="#e39a4f" stroke="#2b1b10" stroke-width="2.2"/></svg>`;
+const BIRD=`<svg viewBox="0 0 48 40" aria-hidden="true"><path d="M8 22L0 17L2 29Z" fill="#6e5236" stroke="#2b1b10" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M20 34v5M25 34v5" stroke="#6e5236" stroke-width="2" stroke-linecap="round"/><ellipse cx="22" cy="24" rx="14" ry="11" fill="#8a6a4a" stroke="#2b1b10" stroke-width="2"/>
+<path d="M28 17C37 20 37 32 28 35C24 30 24 22 28 17Z" fill="#ee8a3c"/><circle cx="33" cy="15" r="8" fill="#8a6a4a" stroke="#2b1b10" stroke-width="2"/><circle cx="35.5" cy="13.5" r="1.7" fill="#2b1b10"/>
+<path d="M40 14L47 16.5L40 19Z" fill="#e8b23a" stroke="#2b1b10" stroke-width="1.4" stroke-linejoin="round"/><g class="wg"><path d="M13 21C18 10 30 11 30 22C24 27 17 27 13 21Z" fill="#6e5236" stroke="#2b1b10" stroke-width="1.8"/></g></svg>`;
+const FLY=`<svg viewBox="0 0 40 34" aria-hidden="true"><g class="bw"><path d="M20 17C9 1 0 7 4 15C0 24 10 30 20 19Z" fill="#f2b54a" stroke="#2b1b10" stroke-width="1.6"/><circle cx="9" cy="11" r="2.2" fill="#2b1b10"/><circle cx="8" cy="22" r="1.4" fill="#fbf3e2"/></g>
+<g class="bw"><g transform="matrix(-1 0 0 1 40 0)"><path d="M20 17C9 1 0 7 4 15C0 24 10 30 20 19Z" fill="#f2b54a" stroke="#2b1b10" stroke-width="1.6"/><circle cx="9" cy="11" r="2.2" fill="#2b1b10"/><circle cx="8" cy="22" r="1.4" fill="#fbf3e2"/></g></g>
+<path d="M20 10V27" stroke="#2b1b10" stroke-width="2.6" stroke-linecap="round"/><path d="M20 10L16 4M20 10L24 4" stroke="#2b1b10" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+const catSVG=black=>{if(!black)return CAT0;let c=CAT0.split('catg').join('catb');
+  [['#f2b26a','#4d4644'],['#d4843b','#2a2524'],['#c37633','#2f2a29'],['#e39a4f','#3a3433'],['#f7d3a0','#5a5250'],['#b8662a','#2f2a29'],['#e8a258','#3a3433']].forEach(([a,b])=>{c=c.split(a).join(b)});
+  return c.replace('<ellipse cx="14" cy="25" rx="2.2" ry="3" fill="#2b1b10"/><ellipse cx="25" cy="25" rx="2.2" ry="3" fill="#2b1b10"/>','<ellipse cx="14" cy="25" rx="2.4" ry="3.2" fill="#9be36a"/><ellipse cx="25" cy="25" rx="2.4" ry="3.2" fill="#9be36a"/><path d="M14 23v4M25 23v4" stroke="#120c08" stroke-width="1.4"/>')};
+let guestBusy=false;
+function geo(){const m=MAINEL.getBoundingClientRect(),sl=track.children[idx],pl=sl&&sl.querySelector('.plank'),pw=sl&&sl.querySelector('.pw');if(!pl||!pw)return null;
+  const p=pl.getBoundingClientRect(),w=pw.getBoundingClientRect();return{W:m.width,shelf:p.top-m.top+2,potL:w.left-m.left+w.width*67/220,potR:w.left-m.left+w.width*153/220,top:w.top-m.top,ph:w.height}}
+function gEl(html,w,cls){const d=document.createElement('div');d.className='guest '+(cls||'');d.style.width=w+'px';d.innerHTML=html;$('guests').appendChild(d);return d}
+function gSay(d,t){const b=document.createElement('span');b.className='gb';b.textContent=t;d.appendChild(b);setTimeout(()=>b.remove(),1300)}
+function wigPot(){const pw=track.children[idx]&&track.children[idx].querySelector('.pw');if(!pw)return;pw.classList.remove('wig');void pw.offsetWidth;pw.classList.add('wig');setTimeout(()=>pw.classList.remove('wig'),500)}
+function guestCat(g){const h=150*74/120,d=gEl(catSVG(Math.random()<.5),150,'walk');d.style.top=(g.shelf-h+4)+'px';const dur=8500;
+  const an=d.animate([{transform:`translateX(${g.W+20}px)`},{transform:'translateX(-170px)'}],{duration:dur,easing:'linear',fill:'forwards'});
+  setTimeout(wigPot,dur*((g.W+20)-(g.potR-40))/(g.W+190));
+  d.onclick=()=>{snd('meow');gSay(d,'miau!')};an.onfinish=()=>{d.remove();guestBusy=false}}
+function guestBird(g){const h=58*40/48,d=gEl(BIRD,58,'flap'),lx=Math.min(g.W-60,g.potR+6),ly=g.shelf-h+3;let gone=false;
+  const leave=()=>{if(gone)return;gone=true;d.classList.add('flap');const a3=d.animate([{transform:`translate(${lx+10}px,${ly}px)`},{transform:`translate(${g.W+70}px,${ly-200}px)`}],{duration:1400,easing:'ease-in',fill:'forwards'});a3.onfinish=()=>{d.remove();guestBusy=false}};
+  const a1=d.animate([{transform:`translate(-60px,${ly-150}px)`},{transform:`translate(${lx*.6}px,${ly-70}px)`,offset:.6},{transform:`translate(${lx}px,${ly}px)`}],{duration:1800,easing:'ease-out',fill:'forwards'});
+  a1.onfinish=()=>{if(gone)return;d.classList.remove('flap');setTimeout(()=>{if(!gone)d.animate([{transform:`translate(${lx}px,${ly}px)`},{transform:`translate(${lx+5}px,${ly-9}px)`},{transform:`translate(${lx+10}px,${ly}px)`}],{duration:320,fill:'forwards'})},1500);setTimeout(leave,3800)};
+  d.onclick=()=>{snd('chirp');gSay(d,'ćwir!');leave()}}
+function guestFly(g){const d=gEl(FLY,42,'flut'),cx=g.W/2,t=g.top+g.ph*.12,lf=g.top+g.ph*.3;
+  const an=d.animate([{transform:`translate(-40px,${t+60}px)`},{transform:`translate(${g.W*.25}px,${t+10}px)`,offset:.2},{transform:`translate(${cx-60}px,${t+70}px)`,offset:.38},{transform:`translate(${cx+8}px,${lf}px)`,offset:.5},{transform:`translate(${cx+8}px,${lf}px)`,offset:.7},{transform:`translate(${g.W*.72}px,${t-10}px)`,offset:.85},{transform:`translate(${g.W+40}px,${t+30}px)`}],{duration:9000,easing:'ease-in-out',fill:'forwards'});
+  an.onfinish=()=>{d.remove();guestBusy=false}}
+function maybeGuest(force){if(guestBusy||document.hidden||document.body.classList.contains('open')||document.body.classList.contains('tutting')||!sorted().length)return;
+  if(!force&&(!fx('guests')||Math.random()>.45))return;
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  const g=geo();if(!g)return;guestBusy=true;const k=force||['cat','bird','fly'][Math.floor(Math.random()*3)];({cat:guestCat,bird:guestBird,fly:guestFly})[k](g)}
+function startLive(){updateSky();setTimeout(()=>maybeGuest(),9000+Math.random()*9000);setInterval(()=>maybeGuest(),80000)}
+
+/* fx settings */
+function openFx(){const T=[['snd','Dźwięki','Plusk przy podlewaniu, stuk przy sprawdzaniu ziemi'],['vib','Wibracje','Krótkie drgnięcie przy podlewaniu'],['guests','Goście na półce','Czasem zajrzy kot, ptaszek albo motyl']];
+  openSheet(`${head('Dźwięki i animacje')}${T.map(([k,t,d])=>`<div class="tg"><span><b>${t}</b><small>${d}</small></span><button type="button" class="sw2" role="switch" aria-checked="${fx(k)}" data-fx="${k}" aria-label="${t}"><i></i></button></div>`).join('')}
+  <h4>Zaproś gościa</h4><div class="pat" style="margin-top:4px"><button type="button" data-gs="cat">Kot</button><button type="button" data-gs="bird">Ptaszek</button><button type="button" data-gs="fly">Motyl</button></div><p class="hint">Gość przyjdzie po zamknięciu tego okna. Kota i ptaszka możesz dotknąć.</p>`);
+  sheet.onclick=e=>{let b;
+    if(b=e.target.closest('[data-fx]')){const k=b.dataset.fx;settings.fx=Object.assign({},settings.fx,{[k]:!fx(k)});b.setAttribute('aria-checked',fx(k));persistSettings();updateSky();if(k=='snd'&&fx(k))snd('moist');if(k=='vib'&&fx(k))buzz(20)}
+    else if(b=e.target.closest('[data-sk]')){skyOv=b.dataset.sk;sheet.querySelectorAll('[data-sk]').forEach(x=>x.setAttribute('aria-pressed',x==b));updateSky()}
+    else if(b=e.target.closest('[data-gs]')){const k=b.dataset.gs;closeSheet();setTimeout(()=>maybeGuest(k),500)}}}
+
+/* ---------- boot ---------- */
+function fallback(){if(ready)return;col=null;localLoad();applyLook();setTimeout(checkSeason,700);ready=true;$('load').hidden=true;render()}
+async function boot(){
+  try{if(window.claude&&window.claude.use)dlP=window.claude.use('downloads')}catch(e){}
+  try{
+    if(window.claude&&window.claude.use){const u=await window.claude.use('user');const uid=u&&await u.id();const db=uid&&await window.claude.use('db');
+      if(db){const c=db.collection('data/users/'+uid);const timer=setTimeout(fallback,10000);let first=true;
+        c.onSnapshot(s=>{clearTimeout(timer);col=c;const P=[];s.docs.forEach(d=>{let v=d.data();try{v=v&&JSON.parse(JSON.stringify(v))}catch(e){}if(!v)return;if(d.id=='settings')settings=Object.assign({time:'09:00'},v);else if(d.id.startsWith('p_')&&v.name&&v.due)P.push(v)});
+          if(first&&!P.length){localLoad();plants.forEach(p=>c.doc('p_'+p.id).set(p).catch(()=>{}))}else plants=P;
+          if(PV){try{PV.mut(byId(PV.p),curShelf())}catch(e){}}applyLook();if(first)setTimeout(checkSeason,700);first=false;ready=true;$('load').hidden=true;if(!busy&&!document.body.classList.contains('open'))render();localSave()},
+          ()=>{clearTimeout(timer);fallback()});return}
+    }
+  }catch(e){}
+  fallback();
+}
+boot();
+startLive();
+pwaInit();
+setTimeout(function tw(){if(!ready)return setTimeout(tw,500);maybeTut()},1400);
+}
+</script>
+
+</body>
+</html>
